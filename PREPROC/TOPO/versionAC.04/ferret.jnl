@@ -1,0 +1,10 @@
+ ! NOAA/PMEL TMAP
+ ! FERRET v6.1  
+ ! Linux(g77) 2.4.21-32 - 03/25/08
+ !  5-Feb-09 22:46     
+
+use topo1x1_alsace.cdf
+show data
+shade topo
+fill topo
+quit

@@ -1,0 +1,77 @@
+FVM versionAC.56
+
+Origin:versionDM.3.1 and AC.55
+
+Introduce the improvement of AC.55 into DM.3.1 in order to find a bug in AC.55.
+
+Organisation of the directories
+-------------------------------
+
+The executable (fvm.opt and fvm.dbx), the parameter files (*.par),
+the makefile (Makefile) are in the main directory.
+
+The fortran routines are in the directory "code".
+
+The example results from different test are in the directory "test".
+
+The topography files needed for the tests are in "topo".
+
+
+How to compile?
+---------------
+
+1.Check the location of your netcdf library in "Makefile".
+
+
+2.Create "fvm.opt".
+
+$ make
+
+  or create "fvm.dbx".
+
+$ make debug
+
+
+
+How to run the program?
+-----------------------
+
+1.Choose or create a parameter file.
+
+  Some example of parameter files are available:
+     bubble.par
+     gausmont100-0.5.par
+     gausmont50.par
+     boulder.par
+
+
+2.Check the dimension of your domain in "dim.h".
+  These dimension should equal to the number of point specified in
+  the paramter file.
+
+
+3. Check your input files and output directory
+
+   A topography file could be needed, some topography files needed for 
+   the test are also available in the directory topo:
+            gausmont2000.topo
+	    gausmont500.topo
+	    gausmont50.topo
+
+
+4. Run FVM
+   
+$./fvm.opt filepar
+
+  with "filepar" the name you choose for your parameter file. "filepar"
+  should be formed of the extention ".par" and the name of the run "runame"
+  (filepar = runname.par). FVM will use this parameter file for the 
+  simulation. It will create a message file "runame.01.mes", a results file 
+  "runname.01.cdf" and a parameter file "runname.01.par" in the output 
+  directory which is specified in the parameter file. If "runname.01.cdf" 
+  exist already the program will create automtically a set of output using 
+  the name "runname.02.*".
+  
+
+
+

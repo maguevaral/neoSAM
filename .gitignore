@@ -1,0 +1,11 @@
+# Ignore binary files and large datasets
+*.nc
+*.cdf
+*.mod
+*.o
+*.dbx
+*.opt
+*.bin
+RESULTS/
+DATA/
+FORCING/

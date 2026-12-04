@@ -1,0 +1,20 @@
+# RACM photolysis rates from Frank Kirchner
+# written by readkirc, version 20.8.1997
+# from directory /USERS/fkirchner/PHOT
+# input file for absorption cross section : no3sn           
+# input file for quantum yield            : no31pn          
+#
+# lambda      sigma        Phi
+#   nm         cm2
+##
+   5.850E+02  3.2200E-18  0.038000
+   5.900E+02  5.5400E-18  0.191000
+   5.950E+02  4.4100E-18  0.326000
+   6.000E+02  3.1400E-18  0.311000
+   6.050E+02  3.6500E-18  0.272000
+   6.100E+02  1.8800E-18  0.233000
+   6.150E+02  2.3300E-18  0.194000
+   6.200E+02  4.7300E-18  0.156000
+   6.250E+02  1.0000E-17  0.117000
+   6.300E+02  5.8400E-18  0.078000
+   6.350E+02  1.8000E-18  0.039000

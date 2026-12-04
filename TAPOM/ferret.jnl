@@ -1,0 +1,21 @@
+ ! NOAA/PMEL TMAP
+ ! FERRET v5.81  
+ ! Linux(g77) 2.4.21-32 - 07/13/05
+ ! 18-May-09 14:23     
+
+use tapom1km_1803_1.cdf
+show data
+fill /k=1/l=13 o3
+fill /k=1/l=14 o3
+fill /k=1/l=15 o3
+fill /k=1/l=16 o3
+plot /i=17/j=14/k=1 o3
+plot /i=14/j=11/k=1 o3
+plot /i=23/j=15/k=1 o3
+plot /i=10/j=22/k=1 o3
+plot /i=19/j=15/k=1 o3
+plot /i=19/j=15/k=1 RS
+plot /i=19/j=15/k=1 o3
+plot /i=14/j=11/k=1 o3
+plot /i=10/j=22/k=1 o3
+plot /i=23/j=15/k=1 o3

@@ -1,0 +1,39 @@
+PREMETEO versionAC.02
+
+Origin: versionAC.01 
+
+change the forcing time step units (min -> hour and min)
+
+
+Organisation of the directories
+-------------------------------
+
+The executable (premeteo.opt and preproc.dbx), the parameter files (*.par),
+the makefile (Makefile) are in the main directory.
+
+The fortran routines are in the directory "code".
+
+The example results from different test are in the directory "test".
+
+
+
+How to compile?
+---------------
+
+1.Check the location of your netcdf library in "Makefile".
+
+
+2.Create "premeteo.opt".
+
+$ make
+
+  or create "premeteo.dbx".
+
+$ make debug
+
+
+
+How to run the program?
+-----------------------
+
+

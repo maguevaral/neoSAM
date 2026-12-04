@@ -1,0 +1,217 @@
+INPUT PARAMETER FILE OF FVM
+===========================
+
+Mesh characteristics
+--------------------
+
+  Grid cell dimensions in X direction [km]        
+     50   2.
+    ==========
+
+     
+  Grid cell dimensions in Y direction [km]          
+     50   2.
+    ========= 
+    
+
+   Grid cell dimensions in Z direction [m]
+        3    10.00
+        1    12.20
+        1    14.88
+        1    18.16
+        1    22.15
+        1    27.03
+        1    32.97 
+        1    40.23
+        1    49.08
+        1    59.87
+        1    73.05
+        1    89.12
+        1   108.72
+        1   132.64
+        1   161.82
+        1   197.42
+        1   240.86
+        1   293.84
+        1   358.49
+        1   437.36
+        1   533.58
+        1   650.96
+        1   794.18
+        1   968.89
+        4  1000.00
+    =========
+   
+
+  Latitude and longitude of the grid [°]
+     46.1   9.7  
+
+
+  Boundary conditions (1 Fixed pressure, 2 Zero gradient pressure, 3 Wall, 4 Open, 5 Column)
+   West   East   South   North  Bottom   Top
+    2      2       2      2      3       1  
+
+  Forcing boundary conditions
+   West   East   South   North  Bottom   Top
+    1.     1.      1.      1.     0.      1.  
+    0.2    0.2     0.2     0.2    0.      0.8  
+    0.     0.      0.      0.     0.      0.6  
+    0.     0.      0.      0.     0.      0.4  
+    0.     0.      0.      0.     0.      0.2  
+   =========
+
+
+Topo characteristics
+--------------------
+  Host topo files
+           directory name                              format
+     /home/clappier/SAM/CaseStudy/GTOPO/                 1
+
+  Name of the topography file or mesh file (input) [xxx.topo or xxx.mesh]
+      TOPO/basel_topo.cdf
+
+
+Landuse characteristics
+----------------------       
+  Host landuse files
+           directory name                               format
+     /home/clappier/SAM/CaseStudy/????                     1
+    
+  Name of the landuse file
+       LANDUSE/basel_landuse.cdf
+
+  Latitude and longitude correction
+       2  1 
+
+
+Forcing characteristics
+-----------------------
+
+  Host model files
+   directory                                                          name        format
+    /home/krpo/Desktop/andrea/SAM/CaseStudy/Basel/FORCING/input/       2005.nc        1
+
+    FORCING/Case2005-11-19t22/  MMOUT_DOMAIN3    
+    
+
+    =============
+
+
+  Time step in the forcing file (output) [mn]
+     60
+   
+  Forcing file name
+    basel.nc
+    
+    
+    /home/krpo/Desktop/andrea/SAM/CaseStudy/Basel/resinterp.nc    
+
+   
+Calculation control parameters
+------------------------------
+
+  Date of start (UTC) [day month year hour]
+    19 06 2005  00
+
+  Duration of the simulation [day hour mn]
+    3 00 00
+
+  Time zone (Local time - UTC) [hour mn]
+    00  00
+
+  Print time step [min]
+     60
+
+  Radiation time step [min]
+     30
+
+  Maximum possible time step [s]
+    30
+
+  Minimum possible time step [s]
+    .1
+
+
+Initialisation for the dynamic (wind and temperature)
+-----------------------------------------------------
+
+
+ Wind
+  Wind speed [m.s-1]    Wind direction [°]    Altitude [m asl]
+         3.0                 270.                  0.
+         3.0                 270.                500.
+         3.0                 270.               1000.
+         3.0                 270.               2000.
+         3.0                 270.              30000.
+                     ======================
+
+  Hydrostatic temperature
+  Temperature [°K]    Potential temperature [°K]    Altitude [m asl]
+         0.                  293.                 0.
+         0.                  293.                 500.
+         0.                  299.              2000.
+         0.                  320.              8000.
+         0.                  350.             16000.
+                     =======================
+  Humidity
+  Relative [%]           Absoloute [g/g]            Altitude [m asl]
+        50.                      0.                   0.
+        30.                      0.                1000.
+        10.                      0.                3000.
+         1.                      0.               20000.        
+                     =======================
+
+Output
+------
+
+Directory name for the output files
+       RESULTS/
+
+Calculation switches
+--------------------
+
+  Radiation calculation
+     1
+
+  Anelastic calculation (1->anelastic 0->incompressible)
+     1
+
+  Turbulence calculation (1->with turbulence 0->without turbulence)
+     1
+  
+  Surface flux calculation (1->with  0->without )
+     1
+
+
+Landuse classes for preprocessing
+---------------------------------
+
+input_landuse FVM_landuse
+------------------------
+1                5
+2                5
+3                5
+4                5
+5                5
+6                5
+7                5
+8                5 
+9                5
+10               5
+11               5
+12               5
+13               5
+14               5
+15               5
+16               5
+17               5
+18               5
+19               5
+20               0
+21               5
+22               15
+23               5 
+===================
+
+
+END of file

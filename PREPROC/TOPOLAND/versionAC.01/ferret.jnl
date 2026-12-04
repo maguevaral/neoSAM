@@ -1,0 +1,7 @@
+ ! NOAA/PMEL TMAP
+ ! FERRET v5.81  
+ ! Linux(g77) 2.4.21-32 - 07/13/05
+ ! 17-Jul-08 11:20     
+
+use input_topo.nc
+fill topo

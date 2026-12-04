@@ -1,0 +1,30 @@
+# DO NOT DELETE THIS LINE - used by make depend
+GENEPAR.o: constants.mod
+MESH.o: cdf.mod constants.mod mod_genepar.mod mod_phys_const.mod
+boundary.o: constants.mod mesh.mod
+grid.o: constants.mod mesh.mod mod_genepar.mod mod_mesh.mod mod_phys_const.mod
+landuse.o: cdf.mod constants.mod glc2000.mod interpol.mod mesh.mod
+m_cdf.o: constants.mod netcdf.mod
+m_countdown.o: constants.mod
+m_glc2000.o: constants.mod
+m_gtopo30.o: constants.mod poly.mod
+m_interpol.o: constants.mod countdown.mod poly.mod
+m_mesh.o: cdf.mod constants.mod
+m_poly.o: constants.mod
+m_usgs.o: constants.mod
+main.o: constants.mod mesh.mod
+phys_const.o: constants.mod
+topography.o: cdf.mod constants.mod gtopo30.mod interpol.mod mesh.mod
+utilities.o: constants.mod
+cdf.mod: .//m_cdf.o
+constants.mod: .//m_constants.o
+countdown.mod: .//m_countdown.o
+glc2000.mod: .//m_glc2000.o
+gtopo30.mod: .//m_gtopo30.o
+interpol.mod: .//m_interpol.o
+mesh.mod: .//m_mesh.o
+mod_genepar.mod: .//GENEPAR.o
+mod_mesh.mod: .//MESH.o
+mod_phys_const.mod: .//phys_const.o
+poly.mod: .//m_poly.o
+usgs.mod: .//m_usgs.o

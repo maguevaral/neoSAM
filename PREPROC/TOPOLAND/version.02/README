@@ -1,0 +1,24 @@
+ext2fvm CHANGELOG
+
+4.10.07 OF
+  - removed entries relating to boundary field generation from
+    NCEP data, since this is done by Anne's preprocessor
+25.07.2007 OF
+  - Added possibility to shift topography and landuse if there
+    are consistent shifts in data sources
+  - startlat/startlon now corresponds to origin of unstaggered
+    grid as in LM and not (as before) to the origin of the 
+    staggered grid. the staggered grid begins -0.5/-0.5 of the
+    position specified by startlon/startlat
+31.5.2007 OF
+  - Added new progress indicator which is neater and probably
+    doesn't work as well on other platforms
+  - Changed landuse to GLC2000 landuse and wrote new module
+    m_glc2000.
+29.5.2007 OF
+  - Idea: Could also use GLC2000 of JRC for the landuse, which is
+    probably more up to date than other landuse databases
+29.5.2007 OF
+  - changed to use bilinear interpolation for topography instead
+    of spline since spline interpolation did not seem to work
+    correctly

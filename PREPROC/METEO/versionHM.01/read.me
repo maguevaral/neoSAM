@@ -1,0 +1,37 @@
+PREMETEO versionHM.01
+
+Origin: versionAC.04 
+
+Introduce the input from MM5
+
+
+Organisation of the directories
+-------------------------------
+
+The executable (premeteo.opt and preproc.dbx), the parameter files (*.par),
+the makefile (Makefile) are in the main directory.
+
+The fortran routines are in the directory "code".
+
+
+
+How to compile?
+---------------
+
+1.Check the location of your netcdf library in "Makefile".
+
+
+2.Create "premeteo.opt".
+
+$ make opt
+
+  or create "premeteo.dbx".
+
+$ make debug
+
+
+
+How to run the program?
+-----------------------
+
+

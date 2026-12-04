@@ -1,0 +1,36 @@
+This directory contains the USGS Version 2.0 Global Land Cover Characteristics Data Base. It can be used to extract data for FVM and TAPOM landcover/-use information.
+
+Data obtained from:
+http://edcsns17.cr.usgs.gov/glcc/tabgeo_globe.html
+
+Or from FTP server:
+ftp edcftp.cr.usgs.gov
+> cd pub/data/glcc/globe/latlon
+> bin
+> get gusgs2_0ll.img.gz
+> get usgs2_0.leg
+> bye
+
+Data saved in file:
+gusgs2_0ll.img
+
+Legend for USGS Land Use and Land Cover Classification:
+usgs2_0.leg
+
+Documentation for dataset at:
+http://edcsns17.cr.usgs.gov/glcc/globdoc2_0.html
+
+Data description:
+The global land cover characteristics data are in a flat, headerless raster format. The data dimensions of the Geographic projection for the global land cover characteristics data set are 21,600 lines (rows) and 43,200 samples (columns) resulting in a data set size of approximately 933 megabytes for 8-bit (byte) images.
+
+Geographic projection parameters:
+      Projection Type: Geographic
+      Units of measure: arc seconds
+      Pixel Size: 30 arc seconds
+      Radius of sphere: 6370997 m.
+      XY corner coordinates (center of pixel) in projection units (arc seconds):
+            Lower left: (-647985, -323985)
+            Upper left: (-647985, 323985)
+            Upper right: (647985, 323985)
+            Lower right: (647985, -323985) 
+

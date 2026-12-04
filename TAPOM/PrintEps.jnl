@@ -1,0 +1,13 @@
+spawn rm meta*
+set mode meta
+set win 8
+cancel win 8
+set win 8
+$1
+cancel mode meta
+spawn Fprint -l cps meta* -o tmp.ps
+spawn rm meta*
+cancel win 8
+
+spawn gs -sDEVICE=epswrite -sOutputFile=$2.eps -r300 tmp.ps &
+

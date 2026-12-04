@@ -1,0 +1,187 @@
+4,15c4,15
+< 	subroutine BEM(nlev,swich,nhourday,dt,p0,bw,bl,rair,albins,
+<      &                 emins,nwal,nflo,nrof,ngrd,hswalout,hswinout, 
+<      &                 hsrof,latent,p_number,q_number,angle_in,
+<      &		       thickwin,sigma,albwal,albwin,emwin,albrof,
+<      &		       emrof,rswal,rswal_dir,rlwal,v1,v2,rhoout,tout,
+<      &		       humout,press,rs,rl,grav,vk,cp,dzwal,cswal,kwal,
+<      &		       cswin,dzflo,pwin,csflo,kflo,dzgrd,csgrd,kgrd,
+<      &		       dzrof,csrof,krof,emwal,dzlev,cop,beta,timeon,
+<      &                 timeoff,targtemp,gaptemp,cold_rat,targhum,
+<      &		       gaphum,hum_rat,sw_cond,tlev,shumlev,twal,
+<      &		       twin,tflo,tgrd,trof,hsout,hlout,hseqocc,
+<      &		       hleqocc,hsvent,hlvent,hscond,hslev,hllev)
+---
+> 	subroutine BEM(nlev,nhourday,dt,p0,bw,bl,rair,albins,emins,
+>      &                 nwal,nflo,nrof,ngrd,hswalout,hswinout,hsrof, 
+>      &                 latent,p_number,q_number,angle_in,thickwin,
+>      &		       sigma,albwal,albwin,emwin,albrof,emrof,rswal,
+>      &		       rswal_dir,rlwal,v1,v2,rhoout,tout,humout,press,
+>      &		       rs,rl,grav,vk,cp,dzwal,cswal,kwal,cswin,dzflo,
+>      &		       pwin,csflo,kflo,dzgrd,csgrd,kgrd,dzrof,csrof,
+>      &		       krof,emwal,dzlev,cop,timeon,timeoff,targtemp,
+>      &                 gaptemp,cold_rat,targhum,gaphum,hum_rat,
+>      &		       sw_cond,tlev,shumlev,twal,twin,tflo,tgrd,trof,
+>      &		       hsout,hlout,hseqocc,hleqocc,hsvent,hlvent,
+>      &		       hscond,hslev,hllev)
+77d76
+< 	integer swich                   !swich over the type of building 
+109c108
+< 	real latent                      ! latent heat of evaporation [J/Kg]
+---
+> 	real latent                      !latent heat of evaporation [J/Kg]
+114d112
+<         real beta                        ! Efficiency of the heat exchanger  
+377c375
+< 	
+---
+> 
+395c393
+< 
+---
+> 	
+565,566c563,564
+<         do ivw=1,4  
+< 
+---
+>         do ivw=1,4 
+>   
+581a580
+> 
+644d642
+< 
+655d652
+< 
+664c661
+< 	  call fluxeqocc(swich,nhourday,bw,bl,
+---
+> 	  call fluxeqocc(nhourday,bw,bl,
+677,678c674,675
+<      &                  latent,beta,humout(ilev),rhoout(ilev),
+<      &                  shumlev(ilev),hsvent(ilev),hlvent(ilev))
+---
+>      &                  latent,humout(ilev),rhoout(ilev),shumlev(ilev),
+>      &                  hsvent(ilev),hlvent(ilev))
+740a738
+> 	
+820c818
+< 	
+---
+> !TEST	
+834,836c832,834
+< 		 a(-1,1)=0.
+< 		 a(0,1)=1+k2(1)
+< 		 a(1,1)=-k2(1)
+---
+> c		 a(-1,1)=0.
+> c		 a(0,1)=1+k2(1)
+> c		 a(1,1)=-k2(1)
+838,840c836,838
+< !		 a(-1,1)=0.
+< !		 a(0,1)=1
+< !		 a(1,1)=0.		 	 
+---
+> 		 a(-1,1)=0.
+> 		 a(0,1)=1
+> 		 a(1,1)=0.		 	 
+842,843c840,841
+< 		b(1)=temp(1)+flux(1)*kc(1)
+< ! 		b(1)=temp(1)
+---
+> c		b(1)=temp(1)+flux(1)*kc(1)
+>  		b(1)=temp(1)
+1037,1047c1035
+<         
+< c           do iw=1,4
+< c             angle_in(iw)=angle_in(iw)*(360./(2.*3.1415))
+< c            if(angle_in(iw).lt.0) then
+< c             angle_in(iw)=angle_in(iw)+180.
+< c            end if
+< c            if(angle_in(iw).gt.90.) then
+< c             angle_in(iw)=angle_in(iw)-90
+< c            end if  
+< c           end do
+< 			
+---
+>         	
+1050a1039
+> 
+1052,1053c1041,1050
+< 	     call transmit_window(q_number,p_number,angle_in(iw),
+<      &                            albwin,tr_dir,tr_diff)
+---
+>                          
+> c	     if(rswal_dir(iw).gt.0.)then
+> c              if(angle_in(iw).gt.3.1415*0.5.or.angle_in(iw).lt.0.) 
+> c     &           write(*,*) 'stop',angle_in(iw)
+>               call transmit_window(q_number,p_number,angle_in(iw),
+>      &                            albwin,tr_dir)
+> c             else
+> c              tr_dir=0.
+> c             endif
+>                tr_diff=1.-albwin
+1158c1155
+<      &                              tr_dir,tr_diff)
+---
+>      &                              tr_dir)
+1189c1186
+<         real tr_diff    !transmittance of the diffused radiation 
+---
+>  
+1207,1209c1204
+< 	 zeta = angle_in/90.
+< 
+< 	 tr_diff=1-albwin
+---
+> 	 zeta = angle_in*(360./(2*3.1416))/90.
+1210a1206
+> 	 
+1650c1646
+< 	subroutine phirat(swich,nhourday,rocc)
+---
+> 	subroutine phirat(nhourday,rocc)
+1662d1657
+< 	integer swich   ! test over the type of building 
+1673,1675c1668,1670
+< 	else if ((nhourday.ge.(8.)).and.(nhourday.le.(9.))) then
+< 	  rocc=nhourday-8.
+< 	else if ((nhourday.gt.(9.)).and.(nhourday.le.(16.))) then
+---
+> 	else if ((nhourday.ge.(8.5)).and.(nhourday.le.(9.5))) then
+> 	  rocc=nhourday-8.5
+> 	else if ((nhourday.gt.(9.5)).and.(nhourday.le.(16.5))) then
+1677,1678c1672,1673
+< 	else if ((nhourday.gt.(16.)).and.(nhourday.le.(18.))) then
+< 	  rocc=(18.-nhourday)/4	  
+---
+> 	else if ((nhourday.gt.(16.5)).and.(nhourday.le.(17.5))) then
+> 	  rocc=17.5-nhourday	  
+1682,1683d1676
+< 	
+< 	if (swich.eq.2) rocc=1.-rocc      !residential area
+1695c1688
+< 	subroutine fluxeqocc(swich,nhourday,bw,bl,hseqocc,hleqocc)
+---
+> 	subroutine fluxeqocc(nhourday,bw,bl,hseqocc,hleqocc)
+1710d1702
+< 	integer swich           !swich over the type of building 
+1729c1721
+< 	call phirat(swich,nhourday,rocc)
+---
+> 	call phirat(nhourday,rocc)
+1734c1726
+< !          hseqocc=Af*rocc*30. ![W] this valour is for the test
+---
+>           hseqocc=Af*rocc*30. ![W] this valour is for the test
+1749c1741
+< 	subroutine fluxvent(cpint,rhoint,vollev,tlev,tout,latent,beta,
+---
+> 	subroutine fluxvent(cpint,rhoint,vollev,tlev,tout,latent,
+1771c1763
+< 	real beta               !Efficiency of the heat exchanger 
+---
+> 	
+1786c1778
+<  	       
+---
+>         

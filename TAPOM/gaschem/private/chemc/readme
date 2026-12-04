@@ -1,0 +1,5 @@
+To run this boxmodel with the solver gongcho:
+
+chemc -gongcho racm.inp racm.f gongcho.inc
+   => racm.f is produced
+

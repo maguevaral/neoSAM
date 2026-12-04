@@ -1,0 +1,12 @@
+rm -f *.opt
+rm -f *.dbx
+rm -f fort.*
+rm -f core
+rm -f *.dat
+rm -f ferret.*
+rm -f opt/*.o
+rm -f dbx/*.o
+rm -f test/ferret.*
+rm -f test/*/ferret.*
+rm -f *~
+

@@ -1,0 +1,62 @@
+PREMETEO versionNB.02
+
+Origin: versionAC.08
+
+(1) change in m_cdf.f90
+of
+minval(slice(:,2)-slice(:,1)).lt.1
+in
+minval(slice(:,2)-slice(:,1)).lt.0
+
+(2) change in preinpNCEP.f
+of 
+if(time_NCEP(it).eq.time_conv) then             
+       itsup=it
+       itinf=it
+       timint=0.            
+      else
+in
+if(time_NCEP(it).eq.time_conv) then             
+       itsup=it
+       itinf=it
+       timint=1.            
+      else
+
+of
+        timint=(time_conv-time_NCEP(itinf))
+     &       /(time_NCEP(itsup)-time_NCEP(itinf))
+in
+       timint=float((time_conv-time_NCEP(itinf)))
+     &       /float((time_NCEP(itsup)-time_NCEP(itinf)))
+
+
+Organisation of the directories
+-------------------------------
+
+The executable (premeteo.opt and preproc.dbx), the parameter files (*.par),
+the makefile (Makefile) are in the main directory.
+
+The fortran routines are in the directory "code".
+
+
+
+How to compile?
+---------------
+
+1.Check the location of your netcdf library in "Makefile".
+
+
+2.Create "premeteo.opt".
+
+$ make opt
+
+  or create "premeteo.dbx".
+
+$ make debug
+
+
+
+How to run the program?
+-----------------------
+
+

@@ -1,0 +1,52 @@
+!********************************
+&ext2fvm
+
+ ! generate topography? (see topography namelist below)
+ ltopo=.true.
+
+ ! generate landuse? (see landuse namelist below)
+ lluse=.true.
+
+ ! fvm parameter file
+ fvmparfile='basel.par'
+
+/
+
+
+!********************************
+&topography
+
+ ! output file
+ outfile='basel_topo.nc'
+
+ ! append to an existing file (or create new one)?
+ lappend=.false.
+ 
+ ! shift topography (to remove systematic shifts of data)
+ lonshift=+0.020
+ latshift=+0.014
+
+ ! Directory containing gtopo30 files
+ gtopo30dir='./gtopo30'
+
+/
+
+
+!********************************
+&landuse
+
+ ! output file
+ outfile='basel_landuse.nc'
+
+ ! append to an existing file (or create new one)?
+ lappend=.false.
+
+ ! shift landuse (to remove systematic shifts of data)
+ lonshift=+0.08
+ latshift=+0.02
+
+ ! Directory containing GLC2000 landuse/-cover files
+ glcdir='./glc2000'
+
+/
+

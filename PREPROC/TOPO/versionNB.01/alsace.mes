@@ -1,0 +1,16 @@
+Running command:
+pretopo.opt                                                                                                                                                                                                                                                     
+
+-----------------------------------
+
+  
+ Longitude after shift
+     West:   6.997312    
+     East:   7.029573    
+ Latitude after shift
+     South:   47.99910    
+     North:   48.00990    
+  
+Minimum input grid dimension required:
+          12.  in X-direction (nxinpm)
+           6.  in Y-direction (nyinpm)

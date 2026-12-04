@@ -1,0 +1,52 @@
+!********************************
+&ext2fvm
+
+ ! generate topography? (see topography namelist below)
+ ltopo=.true.
+
+ ! generate landuse? (see landuse namelist below)
+ lluse=.true.
+
+ ! fvm parameter file
+ fvmparfile='tehran.par'
+
+/
+
+
+!********************************
+&topography
+
+ ! output file
+ outfile='tehran_topo.nc'
+
+ ! append to an existing file (or create new one)?
+ lappend=.false.
+ 
+ ! shift topography (to remove systematic shifts of data)
+ lonshift=+0.0
+ latshift=+0.0
+
+ ! Directory containing gtopo30 files
+ gtopo30dir='./gtopo30'
+
+/
+
+
+!********************************
+&landuse
+
+ ! output file
+ outfile='tehran_landuse.nc'
+
+ ! append to an existing file (or create new one)?
+ lappend=.false.
+
+ ! shift landuse (to remove systematic shifts of data)
+ lonshift=+0.135
+ latshift=+0.02
+
+ ! Directory containing GLC2000 landuse/-cover files
+ glcdir='./glc2000'
+
+/
+

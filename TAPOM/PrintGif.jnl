@@ -1,0 +1,6 @@
+set win 8
+cancel win 8
+set win 8
+$1 
+frame/file=$2.gif
+cancel win 8

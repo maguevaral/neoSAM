@@ -1,0 +1,12 @@
+rm -f *.opt
+rm -f *.dbx
+rm -f *.mod
+rm -f fort.*
+rm -f core
+rm -f *.dat
+rm -f ferret.*
+rm -f a.out
+rm -f opt/*.o opt/*.mod
+rm -f dbx/*.o opt/*.mod
+rm -f input_topo.nc
+rm -f result_topo.nc
