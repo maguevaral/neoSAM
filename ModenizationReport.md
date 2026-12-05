@@ -1,7 +1,8 @@
 # Modernization Report: SAM Chemical Transport Model Port to gfortran
 
-*This modernized version of the original SAM model (A. Clappier, EPFL)
-was edited by Marco Guevara.*
+*This modernized version of the original SAM model (Alain Clappier —
+formerly EPFL, now LIVE, UMR 7362 CNRS/Université de Strasbourg) was
+edited by Marco Guevara (LIVE, Université de Strasbourg).*
 
 ## Objective
 The goal was to modernize the SAM Chemical Transport Model by porting the codebase from the Intel Fortran compiler (`ifort`) to the GNU Fortran compiler (`gfortran`).

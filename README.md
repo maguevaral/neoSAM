@@ -18,15 +18,24 @@ FVM forcing and uses the interior grid, so the meshes match.
 
 The original SAM model (the FVM host meteorology and the TAPOM
 chemistry/transport module; upstream versions AC.56 and BH.02) was
-written by **A. Clappier (EPFL, Lausanne)** — see the source-file
-headers and the `read.me` files in `FVM/` and `TAPOM/`.
+written by **Alain Clappier** — formerly at EPFL (Lausanne), now at the
+Laboratoire Image Ville Environnement (LIVE), Université de Strasbourg.
+(The source-file headers and the `read.me` files in `FVM/` and `TAPOM/`
+still carry his EPFL-era contact details.)
 
 This repository is an **edited and modernized version** of that model,
-edited by **Marco Guevara**: port to `gfortran` (plus `chemc` with
-bison), unified build system, end-to-end FVM → TAPOM coupling with
-verified test cases (Bogotá and Paris), pipeline scripts, parameter
-files, documentation and post-processing tools. Porting details are in
-`ModenizationReport.md`.
+edited by **Marco Guevara** (LIVE, Université de Strasbourg): port to
+`gfortran` (plus `chemc` with bison), unified build system, end-to-end
+FVM → TAPOM coupling with verified test cases (Bogotá and Paris),
+pipeline scripts, parameter files, documentation and post-processing
+tools. Porting details are in `ModenizationReport.md`.
+
+Both authors are at:
+
+> Laboratoire Image Ville Environnement (LIVE) — UMR 7362
+> CNRS / Université de Strasbourg
+> 3, rue de l'Argonne — F-67000 Strasbourg, France
+> http://imaville.u-strasbg.fr
 
 ## Table of contents
 
