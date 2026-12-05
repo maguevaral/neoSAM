@@ -1,5 +1,8 @@
 # Post-Processing Tools for SAM Model
 
+*Part of the modernized SAM version edited by Marco Guevara (original
+model: A. Clappier, EPFL) — see the root `README.md`.*
+
 This directory contains Python scripts for visualizing and analyzing the output of the SAM Chemical Transport Model simulations.
 
 ## Available Scripts

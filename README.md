@@ -14,8 +14,23 @@ Volume Method (FVM). It is split into two coupled programs:
 The two run over the same domain: TAPOM strips the ghost cells from the
 FVM forcing and uses the interior grid, so the meshes match.
 
+## Authors and credits
+
+The original SAM model (the FVM host meteorology and the TAPOM
+chemistry/transport module; upstream versions AC.56 and BH.02) was
+written by **A. Clappier (EPFL, Lausanne)** — see the source-file
+headers and the `read.me` files in `FVM/` and `TAPOM/`.
+
+This repository is an **edited and modernized version** of that model,
+edited by **Marco Guevara**: port to `gfortran` (plus `chemc` with
+bison), unified build system, end-to-end FVM → TAPOM coupling with
+verified test cases (Bogotá and Paris), pipeline scripts, parameter
+files, documentation and post-processing tools. Porting details are in
+`ModenizationReport.md`.
+
 ## Table of contents
 
+- [Authors and credits](#authors-and-credits)
 1. [Architecture at a glance](#1-architecture-at-a-glance)
 2. [Compilation](#2-compilation)
 3. [Repository map](#3-repository-map)
