@@ -83,10 +83,24 @@ $(PROGRAM).opt $(PROGRAM).dbx : $(PROGRAM).% : $(subst ?,%/,$(FOBJS))
 				$(FC) $(FFLAGS) $(subst ?,$(OBJDIR),$(FOBJS)) $(INCLUDE) $(LIBS) -o $@
 
 dbx/%.o opt/%.o: 	%.f
-			$(FC) $(FFLAGS) $(INCLUDE) -c $^ -o $@
+			$(FC) $(FFLAGS) $(INCLUDE) -c $(filter %.f,$^) -o $@
 
 dbx/%.o opt/%.o: 	%.f90
-			$(FC) $(FFLAGS) $(INCLUDE) -c $^ -o $@
+			$(FC) $(FFLAGS) $(INCLUDE) -c $(filter %.f90,$^) -o $@
+
+# ---------------------------------------------------------------------
+# Header dependency safety net (same fix as TAPOM/GNUmakefile): the
+# pattern rules above do NOT track included headers, so editing dim.h
+# (or any other shared .h/.inc file) used to leave stale .o files
+# compiled with the OLD array layout. Since dim.h fixes the declared
+# dimensions of the global arrays, a stale object silently mismatches
+# the ABI of every other unit. Making every existing object file depend
+# on every header forces a correct rebuild whenever any of them changes.
+# ---------------------------------------------------------------------
+ALL_HEADERS := $(shell find . -name '*.h' 2>/dev/null) \
+               $(shell find . -name '*.inc' 2>/dev/null)
+ALL_OBJS := $(shell find . -name '*.o' 2>/dev/null)
+$(ALL_OBJS): $(ALL_HEADERS)
 
 #  include $(DEPFILE)
 

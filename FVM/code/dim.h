@@ -2,8 +2,18 @@
 !====6=================================================================72
 
        integer nxm,nym,nzm            ! maximum number of grid points
+                                      ! Compile-time upper bounds on the
+                                      ! grid size. The ACTUAL grid of a
+                                      ! run is read at run time from the
+                                      ! .par file and may be any size up
+                                      ! to these limits, so a single
+                                      ! binary serves every case as long
+                                      ! as the case fits inside them.
+                                      ! Unified to 40x40x30 so that both
+                                      ! test cases fit: Paris (30x30x30)
+                                      ! and Bogota (40x40x30).
 
-        parameter (nxm=30,nym=30,nzm=30)
+        parameter (nxm=40,nym=40,nzm=30)
         
        integer nmax                   ! maximum number of grid points
 

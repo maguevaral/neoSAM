@@ -146,7 +146,7 @@
        	call cdfvarget('rho',rho_fvm(0:nz+1,0:ny+1,0:nx+1), &
                        tindex=ih)
        	call cdfvarget('pt',pt_fvm(0:nz+1,0:ny+1,0:nx+1), &
-                       tindex=ih)		              
+                       tindex=ih)
 	call cdfvarget('prhyd',prhyd_fvm(0:nz+1,0:ny+1,0:nx+1), &
                        tindex=ih)
        	call cdfvarget('dp',dp_fvm(0:nz+1,0:ny+1,0:nx+1), &
@@ -157,10 +157,36 @@
                        tindex=ih)
         call cdfvarget('cdz',cdz_fvm(0:nz+1,0:ny+1,0:nx+1), &
                        tindex=ih)		      
-        call cdfvarget('ustar',ustar_fvm(0:ny+1,0:nx+1), &
-                       tindex=ih)
-        call cdfvarget('tstar',tstar_fvm(0:ny+1,0:nx+1), &
-                       tindex=ih)
+! Read the surface-layer turbulence scales (friction velocity and
+! temperature scale). The original SAM host files store them under the
+! names 'ustar' and 'tstar'. The FVM model of this repository writes the
+! same physical quantities under the shorter names 'ust' and 'tst'
+! (see FVM/code/PRINTRES.f90, where 'ust' has long_name='ustar' and
+! 'tst' has long_name='tstar'). Try the canonical names first, then
+! fall back to the FVM names; stop with an explicit error if neither
+! variant is present in the host file.
+        if (cdfvaryes('ustar')) then
+           call cdfvarget('ustar',ustar_fvm(0:ny+1,0:nx+1), &
+                          tindex=ih)
+        else if (cdfvaryes('ust')) then
+           call cdfvarget('ust',ustar_fvm(0:ny+1,0:nx+1), &
+                          tindex=ih)
+        else
+           write(*,*) "ERROR: friction velocity not found: expected"
+           write(*,*) "       'ustar' or 'ust' in the host file"
+           stop
+        end if
+        if (cdfvaryes('tstar')) then
+           call cdfvarget('tstar',tstar_fvm(0:ny+1,0:nx+1), &
+                          tindex=ih)
+        else if (cdfvaryes('tst')) then
+           call cdfvarget('tst',tstar_fvm(0:ny+1,0:nx+1), &
+                          tindex=ih)
+        else
+           write(*,*) "ERROR: temperature scale not found: expected"
+           write(*,*) "       'tstar' or 'tst' in the host file"
+           stop
+        end if
 
 
      call cdfend()
@@ -199,6 +225,12 @@
 	    
 	    ts(:,:)= tstar_fvm(1:ny,1:nx)
             al=(vkar*grav*ts)/(pt(1,1:ny,1:nx)*us*us)
+! Guard against 0/0 = NaN: when the host model reports no friction
+! velocity (us == 0, e.g. an FVM forcing file whose 'ust' is identically
+! zero) the ratio above evaluates to 0/0 and yields NaN, which would
+! poison the Monin-Obukhov inverse length al and the convective velocity
+! ws derived from it.  Neutral stability (al = 0) is the safe fallback.
+            where (al.ne.al) al=0.0
 	    
 	    tke(:,:,:)=tke_fvm(1:nzm,1:nym,1:nxm)
 	    dzc(:,:,:)=dzc_fvm(1:nzm,1:nym,1:nxm)

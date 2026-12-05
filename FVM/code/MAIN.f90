@@ -231,6 +231,15 @@
       cc=1.
       srex_cc=0.
       srim_cc=0.
+
+!      Solar zenith angle: the radiation routine only assigns zr in its
+!      DAY branch (sun above horizon).  Before the first sunrise (or when
+!      radiation is off) zr would otherwise hold uninitialized memory,
+!      which can exceed the netCDF float range and abort the first
+!      results write with a numeric-conversion error.  A clean zero
+!      start is harmless: rs=0 already flags night conditions and the
+!      value is overwritten by the radiation code at first sunrise.
+      zr=0.
       
 !>>>>>>>>>>>>>>>>>>>>>>>>> loop over time steps <<<<<<<<<<<<<<<<<<<<<<<<<
 

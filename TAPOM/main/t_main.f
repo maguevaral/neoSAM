@@ -223,8 +223,17 @@ c     --------------------------------------
 c     Initialisation of the concentrations (gas and aerosols species)
 c     ---------------------------------------------------------------
 
+c     Zero the 4-D concentration array first.  icchem only fills the
+c     species explicitly listed in the initial-conditions section of the
+c     par file; every other species would otherwise retain whatever
+c     garbage happened to be in memory, which can destabilise the
+c     transport (PPM) and chemistry solvers.  A clean zero background is
+c     the physically correct initial state for uninitialised species.
+       cc=0.0
+
        call icchem(lpar,lmes,nx,ny,nz,ns,ngas,swgas,swaero,siltindex,
      &             spname,cc)
+
 
 c     Initialisation of the dry deposition parameters
 c     -----------------------------------------------
@@ -600,8 +609,14 @@ c     ---------------------
 c ---------------------------------------------------------------------
       
 c -- Test the parameters
-
-       if (swdd.eqv..true..and.swrad.eqv..false.) then
+c -- BUG FIX (original code: swdd.eqv..true..and.swrad.eqv..false.):
+c -- in Fortran .eqv. binds LOOSER than .and., so that expression was
+c -- parsed as ((swdd .eqv. (.true. .and. swrad)) .eqv. .false.), which
+c -- is TRUE for swdd=.false., swrad=.true. -- a false positive that
+c -- aborted any run with dry deposition OFF and radiation ON.  The
+c -- intended test (and the parenthesised form used here) is simply
+c -- "dry deposition requested AND radiation not requested".
+       if (swdd .and. (.not. swrad)) then
           print*,'**ERROR: Dry deposition needs the radiation'//
      &         ' calculation.'
           print*,'         Change the switch and provide a radiation'//

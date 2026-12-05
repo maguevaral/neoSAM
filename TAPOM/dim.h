@@ -2,7 +2,12 @@
 
 ! grid dimension
         integer nxm,nym,nzm
-        parameter (nxm=34,nym=30,nzm=30)
+! Compile-time upper bounds on the grid size. The ACTUAL grid of a run
+! is read at run time from the .par file and may be any size up to
+! these limits (t_mesh.f stops only if the .par grid EXCEEDS them), so
+! one binary serves every case that fits. Unified to 40x40x30 so that
+! both test cases fit: Paris (30x30x30) and Bogota (40x40x30).
+        parameter (nxm=40,nym=40,nzm=30)
         integer nmax
         parameter (nmax=93) ! nmax=max(nxm,nym,nzm)
 

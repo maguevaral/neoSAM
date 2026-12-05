@@ -1,0 +1,372 @@
+ =========================================================================
+ TAPOM parameter file - BOGOTA 5x5 km case (72-hour plain-mode run)
+ =========================================================================
+ This file drives TAPOM (the chemistry/transport module of neoSAM) on
+ top of the meteorology produced by the FVM host model for the same
+ domain.  Bogotá is the PLAIN input case: no landuse file, no detailed
+ boundary conditions, flat topography - everything the model needs that
+ is not provided is initialised to a clean, physically neutral default.
+ Conventions used throughout this file (verified against the TAPOM
+ parsers and identical to the Paris case, tapom_paris_smoke.par):
+
+   - A section keyword line is ALWAYS immediately followed by its value
+     line (no comment or blank line in between).
+   - Grid blocks are terminated by a line of '=' characters, which the
+     parsers cannot read as numbers and therefore skip.
+   - Species lists are terminated by a blank line (emissions/initial
+     conditions) or by a line containing '*' (printed species).
+   - Lines beginning with '!' are comments for the ckisub-based parsers,
+     but to be safe all explanatory comments are placed OUTSIDE the
+     value blocks (above the keyword or after the terminating blank).
+
+ Domain setup (identical to the FVM host run, see Bogota.plain.par):
+   - 40 x 40 horizontal cells of 5 km, stretched vertical grid with 30
+     layers from ~40 m at the surface to 1000 m (same layer thicknesses
+     as the FVM par, so the TAPOM mesh matches the host levels; the FVM
+     par groups the three top 1000 m layers as "3 1000", which is
+     expanded here to one line per layer for the TAPOM parser).
+   - South-west corner of the grid: 3.8 N, 75.0 W (same as FVM par).
+   - Flat topography: topo5x5-bogota.cdf holds 40x40 zeros (meters).
+     The plain-mode FVM host run also used zero topography, so the two
+     meshes are consistent.  A real terrain file can replace it later.
+   - Meteorology (host model) read from RESULTS/Bogota.plain.01.cdf,
+     the 72-hour FVM output (42x42x32 cells = 40x40x30 interior plus
+     one ghost layer on each side; TAPOM strips the ghosts and uses
+     the 40x40x30 interior).
+
+ Run setup:
+   - Start: 19 June 2005, 00 UTC (same as the FVM host run).
+   - Duration: 72 hours (3 days), matching the FVM host run.
+   - Local-time offset: Bogotá is UTC-5 year round.  The parser in
+     t_main.f explicitly supports negative hour values.  It only
+     corrects the timestamps written in the output file; the radiation
+     and chemistry use true GMT internally.
+   - Gas-phase chemistry (RACM) ON, radiation ON, transport and
+     diffusion ON.  Aerosols, optical thickness and dry deposition OFF
+     for this run (they are switched on in later phases).
+   - Emissions: manual (in-par) values via the 'defemi' mechanism,
+     released in the lowest layer of cell (1,1,1) - south-west corner
+     of the domain.  NO, CO and HC3 (alkane surrogate for VOC) are
+     emitted with a flat diurnal cycle (coefficient 1.0 for all 24
+     hours) so that the whole 00-03 June UTC run receives a steady source.
+   - Initial chemical state: generic urban profiles adapted from the
+     original TAPOM/HCMC template (O3 ~ 30 ppb, NOx ~ 1 ppb, CO
+     2 ppm, typical biogenic/anthropogenic VOC mix).
+
+ =========================================================================
+
+Mesh characteristics
+--------------------
+
+! Horizontal grid: 40 cells of 5.0 km in the X direction.
+! The block ends with the line of '=' characters (not parsable as
+! numbers, so the parser stops reading cell definitions here).
+  Grid cell dimensions in X direction [km]
+    40  5.0
+    =========
+
+! Horizontal grid: 40 cells of 5.0 km in the Y direction.
+  Grid cell dimensions in Y direction [km]
+    40  5.0
+    =========
+
+! Vertical grid: 30 layers, one definition per line ("1 <thickness>").
+! Thicknesses copied from the FVM par (Bogota.plain.par) so that the
+! TAPOM mesh and the host model levels coincide.  Note that the
+! physical layer thicknesses used for diffusion are taken from the host
+! file (variable dzc) at run time; these values define the mesh geometry.
+  Grid cell dimensions in Z direction [m]
+    1     40
+    1     45
+    1     51
+    1     58
+    1     65
+    1     74
+    1     83
+    1     94
+    1     106
+    1     120
+    1     136
+    1     153
+    1     173
+    1     196
+    1     221
+    1     250
+    1     283
+    1     319
+    1     361
+    1     408
+    1     461
+    1     521
+    1     589
+    1     665
+    1     752
+    1     849
+    1     960
+    1     1000
+    1     1000
+    1     1000
+    =========
+
+! Corner coordinates of the domain [degrees north, degrees east].
+  Latitude and longitude of the grid [deg] (>0 if north/east)
+     3.8   -75.
+
+! Topography file (netCDF with variables x, y, topo[y,x] in meters).
+! Plain mode: flat terrain, all topo values are zero (see header).
+  Name of the topography file or mesh file (input) [.topo, .mesh or .cdf]
+    topo5x5-bogota.cdf
+
+! No mesh file output needed for this test.
+  Name of the output mesh file ('nothing' if no mesh output) [.cdf or .dat]
+    nothing
+
+Calculation control parameters
+------------------------------
+
+! Start date: 19 June 2005, 00 UTC (identical to the FVM host run).
+  Date of start (UTC) [day month year hour]
+    19 06 2005 00
+
+! Duration: 72 hours (3 days), matching the FVM host run.
+  Duration of the simulation [day hour mn]
+    3 00 00
+
+! Local-time offset: Bogotá = UTC-5 (year round).  Negative hours are
+! explicitly supported by the parser.  Only affects the stamps written
+! in the output file, not the physics.
+  Time zone (Local time - UTC) [hour mn]
+    -05 00
+
+! Output (print) time step: every hour.
+  Print time step [mn]
+    60.
+
+! Radiation (photolysis) time step: every 30 minutes.
+  Radiation time step [mn]
+    30.
+
+! Dry-deposition time step (unused while the dry deposition switch
+! below is 'no', but kept for consistency with the template).
+  Dry deposition time step [mn]
+    60.
+
+! Gas chemistry integration time step: 1 minute.
+  Gas chemistry time step [mn]
+    1.
+
+! Upper bound for the internal chemistry sub-step: 15 minutes.
+  Maximum gas chemistry time step [mn]
+    15.
+
+! Lower bound for the internal chemistry sub-step: 0.1 seconds.
+  Minimum gas chemistry time step [s]
+    0.1
+
+! Aerosol-chemistry time step (unused while aerosols are off).
+  Aerosol chemistry time step [mn]
+    7.
+
+! Emissions-and-meteo time step: 60 minutes (matches the hourly
+! output of the FVM host file).
+  Emissions and meteorological time step [mn]
+    60.
+
+Initial and boundary conditions
+-------------------------------
+
+! No restart file: the simulation starts from the initial conditions
+! defined below.
+  Name of the input restart file ('nothing' if no initialisation file)
+    nothing
+
+! No restart file written.
+  Name of the output restart file ('nothing' if no restart file)
+    nothing
+
+! No lateral boundary condition file: the domain evolves with zero
+! gradient (closed) boundary conditions from the host meteorology.
+  Name of the boundary conditions file
+    nothing
+
+! Initial gas-phase concentrations [ppm], uniform over the domain.
+! Values adapted from the original TAPOM HCMC template (generic urban
+! summer atmosphere): O3 ~ 30 ppb, NO ~ NO2 ~ 1 ppb, CO 2 ppm, plus a
+! typical anthropogenic/biogenic VOC mixture and secondary products.
+! Species names must match the RACM mechanism exactly (see
+! TAPOM/gaschem/private/racm.f, subroutine subsname); unknown names
+! are ignored with a warning.  List ends with the blank line below.
+  Initial conditions for the chemical species: gas [ppm]
+    O3          3.000e-02
+    NO2         1.001e-03
+    NO          9.996e-04
+    HONO        3.852e-09
+    HNO3        9.118e-09
+    HNO4        1.893e-09
+    NO3         1.907e-10
+    HO2         2.190e-10
+    H2O2        2.473e-10
+    HCHO        7.110e-03
+    CO          2.00
+    ALD         12.19e-03
+    MO2         1.157e-09
+    KET         0.930e-03
+    ACO3        2.248e-12
+    MGLY        1.786e-09
+    DCB         2.196e-09
+    ONIT        5.522e-10
+    N2O5        3.753e-09
+    SO2         3.000e-03
+    ETH         2.470e-03
+    HC3         17.78e-03
+    HC5         7.430e-03
+    HC8         9.280e-03
+    OLT         12.99e-03
+    OLI         3.770e-03
+    API         1.850e-03
+    LIM         0.280e-03
+    ISO         3.340e-03
+    TOL         10.18e-03
+    XYL         8.900e-03
+    CSL         0.020e-03
+    PAN         1.999e-04
+    CH4         1.2
+
+! No aerosol initial conditions (aerosol chemistry is off).
+  Initial conditions for the chemical species: aerosol [mg*m-3]
+
+Host meteorology (FVM output)
+-----------------------------
+
+! Name of the host-model (FVM) netCDF file providing the meteorology.
+! RESULTS/Bogota.plain.01.cdf is the 72-h FVM plain-mode run over the
+! same 40x40x30 interior grid (42x42x32 with ghost cells).  TAPOM reads
+! the hourly wind (v1,v2,v3), density (rho), humidity (hum), potential
+! temperature (pt), pressure (prhyd,dp), turbulence (tke,cdz) and
+! surface-layer scales (ust/tst, the FVM names of ustar/tstar) from it.
+  Forcing file name (forcing file = meteo file, 'nothing' if none)
+    RESULTS/Bogota.plain.01.cdf
+
+Emissions
+---------
+
+! No gridded emission files: the keyword 'nothing' selects the manual
+! in-par emission mechanism ('defemi') defined in the two sections
+! below.  The factor 1.00 is required by the parser (it reads the
+! second token of each file line as a real number).  The list must be
+! terminated by a blank line.
+  Names of the emissions files (xxx.cdf), factor (x.x)
+    nothing   1.00
+
+! Hourly emission coefficients for each emitted species (24 values,
+! one per hour of the day, hours 1..24 = 00-01h .. 23-24h GMT).
+! Flat diurnal cycle (all 1.0): the run covers
+! 00-03 June UTC, so any time-varying profile peaking during the day would
+! give zero emissions here.  Replace with a realistic traffic profile
+! (night minimum, morning/evening peaks) for production runs.
+! Species names must match the mechanism (RACM): NO, CO and HC3
+! (lumped C3-C4 alkanes) are used as the traffic/urban surrogate set;
+! there is no single 'VOC' species in RACM.  List ends with blank line.
+  Emissions time repartition
+    species   hour01 hour02 hour03 hour04 hour05 hour06 hour07 hour08 hour09 hour10 hour11 hour12 hour13 hour14 hour15 hour16 hour17 hour18 hour19 hour20 hour21 hour22 hour23 hour24
+    NO          1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+    CO          1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+    HC3         1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+! Emission cells: one source cell (1,1,1) = south-west corner of the
+! domain, lowest model layer.  Columns are (min max) pairs in the same
+! species order as above.  The emitted rate is
+!   (max - min) * hourly_coefficient + min   [arbitrary units]
+! and is converted to a concentration increment by
+!   value * (cell face area / cell volume) / 3600 / 1000   [ppm/s]
+! With a ~40 m thick first layer this injects into the source cell
+! (the amounts below assume it stays there, which it does not):
+!   NO : 300 -> 2.08e-6 ppm/s ->  7.5 ppb/h ->  540 ppb over 72 h
+!   CO : 1500 -> 1.04e-5 ppm/s -> 37.5 ppb/h -> 2700 ppb over 72 h
+!   HC3: 600 -> 4.17e-6 ppm/s -> 15.0 ppb/h -> 1080 ppb over 72 h
+! Note that the injected mass does NOT stay in the source cell: the
+! host wind field and vertical diffusion spread the plume within about
+! an hour, so the visible peak stays at a few ppb (verified on the
+! 6-h smoke run: ~ +7 ppb in the cells just downwind of the source).
+! NO is also rapidly titrated by the 30 ppb background O3 (lifetime
+! ~1 min), so it does not accumulate; its oxidation products (NO2,
+! HNO3, PAN) are the reliable diagnostic tracers.
+! List ends with the blank line below.
+  Emissions maximum and minimum
+    xcell ycell zcell NO CO HC3
+    1 1 1 0. 300. 0. 1500. 0. 600.
+
+! Time correction applied to the emission clock [hour mn].  00 00 =
+! emissions follow GMT/UTC directly (the simulation starts at 00 UTC).
+! Required: without this section the internal correction variable is
+! uninitialized and the hourly coefficient lookup would be garbage.
+  Local time correction
+    00 00
+
+Dry Deposition
+--------------
+
+! No landuse file for this run (dry deposition switch is 'no').
+! A Bogotá landuse file can be provided in a later upgrade phase.
+  Name of the landuse netcdf file ('nothing' if no landuse file)
+    nothing
+
+Results files
+-------------
+
+! Output netCDF file (TAPOM appends .01, .02, ... if it already exists).
+  Name of the results file
+    RESULTS/tapom_bogota_72h.cdf
+
+! Species written to the output file.  Names must match the mechanism
+! (RACM species + printed tracers).  The list is terminated by the
+! line with a single '*'.  Key tracers for this test: O3, NO, NO2 and
+! HNO3 (gas-phase chemistry + NOx->HNO3 conversion), CO (inert
+! emission/transport tracer) and HC3 (emitted VOC surrogate).
+  Species to be printed
+    O3
+    NO
+    NO2
+    HNO3
+    HCHO
+    CO
+    HC3
+    PAN
+*
+
+Calculation switches
+--------------------
+
+! Gas-phase chemistry (RACM): ON - the core of this test.
+ Calculation of the gas chemistry (yes or no)
+   yes
+
+! Aerosol chemistry (ISORROPIA): OFF for this run.
+ Calculation of the aerosol chemistry (yes or no)
+   no
+
+! Optical thickness (aerosol optics): OFF (needs aerosols).
+ Calculation of the optical thickness (yes or no)
+   no
+
+! Dry deposition: OFF for this run (needs landuse + resistances;
+! enabled in a later phase together with the landuse file).
+ Calculation of the dry deposition (yes or no)
+   no
+
+! Radiation (photolysis rates from solar geometry + cloud-free
+! transmission): ON - required for any photochemistry.
+ Calculation of the radiation (yes or no)
+   yes
+
+! Transport (advection by the host wind field): ON.
+ Calculation of the transport (yes or no)
+   yes
+
+! Vertical diffusion (from host TKE / diffusion coefficient): ON.
+ Calculation of the diffusion (yes or no)
+   yes
+
+ =========================================================================
+ End of parameter file.
+ =========================================================================
