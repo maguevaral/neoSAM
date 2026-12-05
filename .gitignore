@@ -27,3 +27,9 @@ Studies/*/INPUT
 # by the two test cases.  The *.cdf rule exists to keep large model
 # OUTPUT out of the repository, not these tiny mandatory inputs.
 !Studies/*/topo5x5-*.cdf
+
+# Large third-party USGS DEM sample data (890 MB each, identical
+# content) used only as local example input by the TOPOLAND preprocessor.
+# Kept on disk but out of the repository: GitHub rejects pushes
+# containing files > 100 MB, and the data is not ours to redistribute.
+PREPROC/TOPOLAND/*/usgs/*.img
