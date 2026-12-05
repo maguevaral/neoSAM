@@ -4,10 +4,10 @@ opt: $(PROGRAM).opt
 
 debug: $(PROGRAM).dbx
 
-$(PROGRAM).opt: FFLAGS = -O2
+$(PROGRAM).opt: FFLAGS = -O2 -fallow-argument-mismatch
 $(PROGRAM).opt: OBJDIR = opt/
 
-$(PROGRAM).dbx: FFLAGS = -C -g
+$(PROGRAM).dbx: FFLAGS = -g -O0
 $(PROGRAM).dbx: OBJDIR = dbx/
 
 VPATH = aerosols:aerosols/private:gaschem:gaschem/private:main:meteo:\
@@ -32,7 +32,7 @@ DEPFILE = make.depend
 
 #----------
 # FC   : FORTRAN compiler 
-FC = ifort
+FC = gfortran
 # FFLAGS = -g -C
 # option -xsb for source browsing
 #essayer -r8 et -Xlist
@@ -42,11 +42,11 @@ FC = ifort
 
 # LIBS  : libraries required 
 #LIBS = -L/usr/local/netcdf/netcdf-3.6.1.ifort/lib -lnetcdf # lpaspc84
-LIBS = -L/usr/local/netcdf-3.6.1.ifort/lib -lnetcdf # lpaspc83
+LIBS = -lnetcdf -lnetcdff # lpaspc83
 
 # INCLUDE : search path for includes
 # INCLUDE = -I/usr/local/netcdf/netcdf-3.6.1.ifort/include # lpaspc84
- INCLUDE = -I/usr/local/netcdf-3.6.1.ifort/include # lpaspc83
+ INCLUDE = -I. -I/usr/include # lpaspc83
 #----------
 
 $(PROGRAM).opt $(PROGRAM).dbx : $(PROGRAM).% : $(subst ?,%/,$(FOBJS))

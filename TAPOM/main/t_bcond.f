@@ -193,6 +193,8 @@ c ---------------------------------------------------------------------
       character*100 bcfile
       integer nfid,varid,celldimid,timeid,timedimid
       integer start(2),count(2)
+      integer tmp_start(1),tmp_count(1)
+      integer res
       character*15 where/'rebcond'/
 
 c ---------------------------------------------------------------------
@@ -210,7 +212,10 @@ c       ------------------------------------------------------
       
       call cdf(nf_inq_dimid(nfid,'time',timedimid),where)
       call cdf(nf_inq_dimlen(nfid,timedimid,ntime),where)
-      call cdf(nf_get_vara_real(nfid,timeid,1,ntime,timetmp),where)
+      tmp_start(1) = 1
+            tmp_count(1) = ntime
+      res = nf_get_vara_real(nfid,timeid,tmp_start,tmp_count,timetmp)
+      call cdf(res,where)
        
 
 c       Find the position in the CDF file corresponding to the time of

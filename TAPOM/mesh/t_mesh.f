@@ -95,9 +95,9 @@ c Write the mesh file
 c -------------------
 
 10    if ((index(meshfile,'.dat').ne.0)) then
-         call prmesh (lmesh,nx,ny,nz,meshfile,x,y,z,lat,long,altit)
+         call prmesh (lmesh,nx,ny,nz,meshfile,x,y,z,lat,lon,altit)
       elseif ((index(meshfile,'nothing').eq.0)) then
-         call prmeshcdf (meshfile,nx,ny,nz,x,y,z,lat,long,altit)
+         call prmeshcdf (meshfile,nx,ny,nz,x,y,z,lat,lon,altit)
       endif
       
       return
@@ -363,7 +363,7 @@ c --------------------------------------------------------------------------
 c       mesh=0
 
        if (index(topofile,'.cdf').ne.0.) then
-          call remeshcdf (topofile,nx,ny,nz,x,y,z,lat,long,topo,
+          call remeshcdf (topofile,nx,ny,nz,x,y,z,lat,lon,topo,
      &                    topoexists)
           if (topoexists) then
              call retopocdf (topofile,nx,ny,nz,topo)
@@ -1818,11 +1818,12 @@ c -- local:
        character*100 meshfile
        character*15 where/'prmeshcdf'/
 c -- netcdf:
-       integer ncid,Xdimid,Ydimid,Zdimid,xydimids(2),xyzdimids(3)
+       integer ncid,Xdimid(1),Ydimid(1),Zdimid(1)
+       integer xydimids(2),xyzdimids(3)
        integer Xid,Yid,Zid
        integer xcorid,ycorid,zcorid
        integer latid,longid,altid
-       integer indx2(2),indx3(3)
+       integer indx1(1),indx2(2),indx3(3)
 
 c --------------------------------------------------------------------------
 
@@ -1840,7 +1841,7 @@ c  create netcdf file:
        call cdf(nf_def_var(ncid,'Z',NF_REAL,1,Zdimid,Zid),where)
        call cdf(nf_put_att_text(ncid,Zid,'units',1,'m'),where)
 c -- three dim variables:
-       call ivect3(Xdimid,Ydimid,Zdimid,xyzdimids)
+       call ivect3(Xdimid(1),Ydimid(1),Zdimid(1),xyzdimids)
        call cdf(nf_def_var(ncid,'xcor',NF_REAL,3,xyzdimids,xcorid),
      &      where)
        call cdf(nf_put_att_text(ncid,xcorid,'units',1,'m'),where)
@@ -1861,7 +1862,7 @@ c -- three dim variables:
        call cdf(nf_put_att_text(ncid,altid,'Descr',28,
      &                    'altitude of the cell corners'),where)
 c -- two dim variables:
-       call ivect2(Xdimid,Ydimid,xydimids)
+       call ivect2(Xdimid(1),Ydimid(1),xydimids)
        call cdf(nf_def_var(ncid,'lat',NF_REAL,2,xydimids,latid),where)
        call cdf(nf_put_att_text(ncid,latid,'units',3,'deg'),where)
        call cdf(nf_put_att_text(ncid,latid,'Descr',28,
@@ -1876,15 +1877,18 @@ c -- two dim variables:
 c fill the netcdf file:
        do ix=1,nx+1
           xtmp = x(1,1,ix)/1000. !x m -> km
-          call cdf(nf_put_var1_real(ncid,Xid,ix,xtmp),where)
+               indx1(1) = ix
+          call cdf(nf_put_var1_real(ncid,Xid,indx1,xtmp),where)
        enddo
        do iy=1,ny+1
           ytmp = y(1,iy,1)/1000. !y m -> km
-          call cdf(nf_put_var1_real(ncid,Yid,iy,ytmp),where)
+               indx1(1) = iy
+          call cdf(nf_put_var1_real(ncid,Yid,indx1,ytmp),where)
        enddo
        do iz=1,nz+1
           ztmp = z(iz,1,1)
-          call cdf(nf_put_var1_real(ncid,Zid,iz,ztmp),where)
+               indx1(1) = iz
+          call cdf(nf_put_var1_real(ncid,Zid,indx1,ztmp),where)
        enddo
 
        do ix=1,nx+1
@@ -2078,7 +2082,7 @@ c -- netcdf:
 c --------------------------------------------------------------------------
 
       call cdf(nf_open(topofile,NF_NOWRITE,ncid),where)
-      call cdf(nf_inq_varid(ncid,'topo',topoid))
+      call cdf(nf_inq_varid(ncid,'topo',topoid),where)
       call ivect2(1,1,start2)
       call ivect2(nx,ny,count2)
       call cdf(nf_get_vara_real(ncid,topoid,start2,count2,topotmp),

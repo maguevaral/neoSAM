@@ -19,7 +19,7 @@ c aerosol parameters
 c
 c declare maximum array sizes
 c
-      parameter(ngmax = 76)	! maximum number of gas-phase species
+      parameter(ngmax = 126)	! maximum number of gas-phase species
       parameter(namax = 10)	! maximum number of aersol components
       parameter(nsectmax = 5)	! maximum number of total sections =
 				!   nsect + ndrop

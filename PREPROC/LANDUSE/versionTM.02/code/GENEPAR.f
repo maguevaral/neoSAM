@@ -30,8 +30,7 @@
       character*256 command                    ! command name
   
 
-      integer lnblnk                           ! intrinsic function: gives the last non-blank position in a character chain
-      integer iargc                            ! intrinsic function: gives the number of argument in the executable command
+      ! integer lnblnk                           ! intrinsic function: gives the last non-blank position in a character chain      integer iargc                            ! intrinsic function: gives the number of argument in the executable command
 
 ! ----------------------------------------------------------------------
 
@@ -63,15 +62,15 @@
 
 !      Find the run name
 
-!!        runname=filepar(1:lnblnk(filepar)-4)
+!!        runname=filepar(1:len_trim(filepar)-4)
 !!        ext='.cdf'
 !!        call checkrunname(lpar,runname,dirout,ext)   ! Check and introduce the ouput directory name
 
-        runname=filepar(1:lnblnk(filepar)-4)
+        runname=filepar(1:len_trim(filepar)-4)
       
 !      Open the message file
 
-        filemes=runname(1:lnblnk(runname))//'.mes'
+        filemes=runname(1:len_trim(runname))//'.mes'
         if (lmes.ne.6) then
          open(lmes,file=filemes,status='unknown')
         end if
@@ -362,22 +361,21 @@
       character*256 fileout                    ! ouput file name
       character*2 suff
       integer intsuff
-      integer lnblnk                           ! intrinsic function which give the last non-blank position in a character chain
-
+      ! integer lnblnk                           ! intrinsic function which give the last non-blank position in a character chain
 ! ----------------------------------------------------------------------
 
 ! Add the directory name to the run name
 ! --------------------------------------
 
       if (index(dirout,'nothing').eq.0) then
-       runname=dirout(1:lnblnk(dirout))//'/'
-     &          //runname(1:lnblnk(runname))
+       runname=dirout(1:len_trim(dirout))//'/'
+     &          //runname(1:len_trim(runname))
       end if         
 
 ! Find the first file name (runname.01.ext)
 ! -----------------------------------------
 
-      fileout=runname(1:lnblnk(runname))//'.01'//ext(1:lnblnk(ext))
+      fileout=runname(1:len_trim(runname))//'.01'//ext(1:len_trim(ext))
 
 
 ! Change the run name if the first file name does not exist
@@ -385,7 +383,7 @@
 
       inquire(file=fileout,exist=filexist)
       if(.not.filexist) then      
-       runname=runname(1:lnblnk(runname))//'.01'
+       runname=runname(1:len_trim(runname))//'.01'
        return
       end if
 
@@ -400,14 +398,15 @@
          else
             write(suff,'(i2)') intsuff
          endif
-         newrunname = runname(1:lnblnk(runname))//'.'//suff
-         fileout = newrunname(1:lnblnk(newrunname))//ext(1:lnblnk(ext))
+         newrunname = runname(1:len_trim(runname))//'.'//suff
+          fileout = newrunname(1:len_trim(newrunname))
+     &                //ext(1:len_trim(ext))
          inquire(file=fileout,exist=filexist)
       enddo
 
       if (intsuff.eq.100) then
-       fileout=runname(1:lnblnk(runname))//ext(1:lnblnk(ext))       
-       write(6,*) '100 files "',fileout(1:lnblnk(fileout)),'" exist.'
+       fileout=runname(1:len_trim(runname))//ext(1:len_trim(ext))       
+       write(6,*) '100 files "',fileout(1:len_trim(fileout)),'" exist.'
        write(6,*) 'Please remove old output files or change run name.'
        write(6,*) 'Execution aborted...'
        stop

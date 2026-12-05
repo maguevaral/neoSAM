@@ -68,7 +68,7 @@ Topo characteristics
 --------------------
   Host topo files
            directory name                      format   shift lon   shift lat 
-/home/clappier/SAM/Inputs/GTOPO/gtopo30/          1       0.0         0.0
+/home/marco/neoSAM/Inputs/GTOPO/gtopo30/          1       0.0         0.0
     =============
 
   Interpolation factor
@@ -83,7 +83,7 @@ Landuse characteristics
 ----------------------       
   Host landuse files
            directory name                               format
-   /home/clappier/SAM/Inputs/GLC/glc2000/                 1    
+   /home/marco/neoSAM/Inputs/GLC/glc2000/                 1    
      ============
 
   Name of the control file
@@ -99,7 +99,7 @@ Forcing characteristics
 
   Host model files
    directory                                         name             format
- /home/clappier/SAM/Studies/Bogota25x25/RESULTS/    Bogota.01.cdf        3
+ /home/marco/neoSAM/Studies/Bogota25x25/RESULTS/    Bogota.01.cdf        3
     =============
     
 

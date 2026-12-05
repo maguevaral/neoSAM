@@ -563,7 +563,7 @@ contains
     character(len=*) msg
     
     ! local
-    integer, external :: lnblnk
+!    integer, external :: lnblnk
     
     if (yes) then
        write(0,*) 'POLY MODULE FATAL ERROR!'

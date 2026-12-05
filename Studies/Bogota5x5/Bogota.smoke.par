@@ -1,0 +1,189 @@
+INPUT PARAMETER FILE OF FVM
+===========================
+
+Mesh characteristics
+--------------------
+
+  Grid cell dimensions in X direction [km]        
+     40   5.
+    ==========
+
+     
+  Grid cell dimensions in Y direction [km]          
+     40   5.
+    ========= 
+    
+
+   Grid cell dimensions in Z direction [m]
+    1     40
+    1     45
+    1     51
+    1     58
+    1     65
+    1     74
+    1     83
+    1     94
+    1     106
+    1     120
+    1     136
+    1     153
+    1     173
+    1     196
+    1     221
+    1     250
+    1     283
+    1     319
+    1     361
+    1     408
+    1     461
+    1     521
+    1     589
+    1     665
+    1     752
+    1     849
+    1     960
+    3     1000
+    =========
+   
+
+  Latitude and longitude of the grid [°]
+     3.8    -75.
+
+
+  Boundary conditions (1 Fixed pressure, 2 Zero gradient pressure, 3 Wall, 4 Open, 5 Column)
+   West   East   South   North  Bottom   Top
+    2      2       2      2      3       1  
+
+  Forcing boundary conditions
+   West   East   South   North  Bottom   Top
+    1.     1.      1.      1.     0.      1.  
+    0.2    0.2     0.2     0.2    0.      0.8  
+    0.     0.      0.      0.     0.      0.6  
+    0.     0.      0.      0.     0.      0.4  
+    0.     0.      0.      0.     0.      0.2  
+   =========
+
+
+Topo characteristics
+--------------------
+  Host topo files
+           directory name                      format   shift lon   shift lat 
+/home/marco/neoSAM/Inputs/GTOPO/gtopo30/          1       0.0         0.0
+    =============
+
+  Interpolation factor
+    6.0
+
+
+  Name of the topography file or mesh file (input) [xxx.topo or xxx.mesh]
+      nothing
+
+
+Landuse characteristics
+----------------------       
+  Host landuse files
+           directory name                               format
+   /home/marco/neoSAM/Inputs/GLC/glc2000/                 1    
+     ============
+
+  Name of the control file
+       nothing
+     
+  Name of the landuse file
+       nothing
+
+
+Forcing characteristics
+-----------------------
+
+  Host model files
+   directory                                         name             format
+ /home/marco/neoSAM/Studies/Bogota25x25/RESULTS/    Bogota.01.cdf        3
+    =============
+    
+
+  Time step in the forcing file (output) [mn]
+     60
+   
+  Forcing file name
+     nothing
+    
+
+   
+Calculation control parameters
+------------------------------
+
+  Date of start (UTC) [day month year hour]
+    19 06 2005  00
+
+  Duration of the simulation [day hour mn]
+    00 06 00
+
+  Time zone (Local time - UTC) [hour mn]
+    00  00
+
+  Print time step [min]
+     60
+
+  Radiation time step [min]
+     30
+
+  Maximum possible time step [s]
+    30
+
+  Minimum possible time step [s]
+    .1
+
+
+Initialisation for the dynamic (wind and temperature)
+-----------------------------------------------------
+
+
+ Wind
+  Wind speed [m.s-1]    Wind direction [°]    Altitude [m asl]
+         3.0                 270.                  0.
+         3.0                 270.                500.
+         3.0                 270.               1000.
+         3.0                 270.               2000.
+         3.0                 270.              30000.
+                     ======================
+
+  Hydrostatic temperature
+  Temperature [°K]    Potential temperature [°K]    Altitude [m asl]
+         0.                  293.                 0.
+         0.                  293.                 500.
+         0.                  299.              2000.
+         0.                  320.              8000.
+         0.                  350.             16000.
+                     =======================
+  Humidity
+  Relative [%]           Absoloute [g/g]            Altitude [m asl]
+        50.                      0.                   0.
+        30.                      0.                1000.
+        10.                      0.                3000.
+         1.                      0.               20000.        
+                     =======================
+
+Output
+------
+
+Directory name for the output files
+       RESULTS/
+
+Calculation switches
+--------------------
+
+  Radiation calculation
+     1
+
+  Anelastic calculation (1->anelastic 0->incompressible)
+     1
+
+  Turbulence calculation (1->with turbulence 0->without turbulence)
+     1
+  
+  Surface flux calculation (1->with  0->without )
+     1
+
+
+END of file

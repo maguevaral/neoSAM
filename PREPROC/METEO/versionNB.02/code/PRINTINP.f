@@ -2,9 +2,9 @@
 ! ===6================================================================72
 
 	subroutine PRINTINP(swini,lpar,lmes,nxinp,nyinp,nzloc,
-     &                time,date0,hour0,altinp,loninp,latinp,
-     &                topoinp,solradinp,v1inp,v2inp,ptinp,
-     &                 huminp,rhoinp,prinp)
+     *                time,date0,hour0,altinp,loninp,latinp,
+     *                topoinp,solradinp,v1inp,v2inp,ptinp,
+     *                 huminp,rhoinp,prinp)
 	      
 
 
@@ -119,7 +119,7 @@
 	dd=date0-yyyy*10000-mm*100
 	
 	write(stmp,'(a13,x,i4.4,a1,i2.2,a1,i2.2,x,i2.2,a10)')
-     &	 'seconds since',yyyy,'-',mm,'-',dd,hour0,':00:00 UTC'
+     *	 'seconds since',yyyy,'-',mm,'-',dd,hour0,':00:00 UTC'
      
 	call cdftime('time',stmp)
 
@@ -137,44 +137,56 @@
        enddo
        enddo
        
-	call cdfvarput('lon',lon3D(1:nzloc,1:nyinp,1:nxinp),(/'z','y','x'/),
-     &                 units='degrees_east',long_name=
-     &                 'longitude')
-	call cdfvarput('lat',lat3D(1:nzloc,1:nyinp,1:nxinp),(/'z','y','x'/),
-     &                 units='degrees_north',long_name=
-     &                 'latitude')
-     	call cdfvarput('alt',altinp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                (/'z','y','x'/),units='m',long_name='altitude')
-	call cdfvarput('topo',topoinp(1,1:nyinp,1:nxinp),(/'y','x'/),
-     &               units='meters a.s.l.',long_name='topography')
+      call cdfvarput('lon',lon3D(1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 units='degrees_east',
+     *                 long_name='longitude')
+      call cdfvarput('lat',lat3D(1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 units='degrees_north',
+     *                 long_name='latitude')
+      call cdfvarput('alt',altinp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 units='m',
+     *                 long_name='altitude')
+      call cdfvarput('topo',topoinp(1,1:nyinp,1:nxinp),
+     *                 (/'y','x'/),
+     *                 units='meters a.s.l.',
+     *                 long_name='topography')
 	
 	endif
 	
 ! Write time dependent variables
 !---------------------------------	
 
-	call cdfvarput('solrad',solradinp(1,1:nyinp,1:nxinp),(/'y','x'/),
-     &                time=time,units='W m-2.',
-     &                 long_name='solar radiation')
-	call cdfvarput('v1',v1inp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                  (/'z','y','x'/),time=time,units='m s-1',
-     &                  long_name='wind velocity in the x-direction')
-	call cdfvarput('v2',v2inp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                 (/'z','y','x'/),time=time,units='m s-1',
-     &                  long_name='wind velocity in the y-direction')
-	call cdfvarput('pt',ptinp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                  (/'z','y','x'/),time=time,units='K',
-     &                  long_name='potential temperature')
-	call cdfvarput('hum',huminp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                  (/'z','y','x'/),time=time,units=
-     &                  'kg vapor kg-1 dry air',
-     &                   long_name='absolute humidity')
-	call cdfvarput('rho',rhoinp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                  (/'z','y','x'/),time=time,units='kg m-3',
-     &                  long_name='air density')
-	call cdfvarput('pr',prinp(1,1:nzloc,1:nyinp,1:nxinp),
-     &                  (/'z','y','x'/),time=time,units='Pa',
-     &                  long_name='air pressure')
+      call cdfvarput('solrad',solradinp(1,1:nyinp,1:nxinp),
+     *                 (/'y','x'/),
+     *                 time=time,units='W m-2.',
+     *                 long_name='solar radiation')
+      call cdfvarput('v1',v1inp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='m s-1',
+     *                 long_name='wind velocity in the x-direction')
+      call cdfvarput('v2',v2inp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='m s-1',
+     *                 long_name='wind velocity in the y-direction')
+      call cdfvarput('pt',ptinp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='K',
+     *                 long_name='potential temperature')
+      call cdfvarput('hum',huminp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='kg vapor kg-1 dry air',
+     *                 long_name='absolute humidity')
+      call cdfvarput('rho',rhoinp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='kg m-3',
+     *                 long_name='air density')
+      call cdfvarput('pr',prinp(1,1:nzloc,1:nyinp,1:nxinp),
+     *                 (/'z','y','x'/),
+     *                 time=time,units='Pa',
+     *                 long_name='air pressure')
    
 	
 	
@@ -190,4 +202,3 @@
 
 ! ===6================================================================72
 ! ===6================================================================72
-

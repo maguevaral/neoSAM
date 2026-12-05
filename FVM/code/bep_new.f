@@ -453,7 +453,7 @@
       real tbflo(nflom,nzcanm-1)     ! Temperature of the building floors [K]
       real tbgrd(ngrdm)              ! Temperature of the building ground [K]
       real tbrof(nrofm)              ! Temperature of the building roof [K]
-      real dirwal(4)                 ! Wall directions for a given building orientation [°]
+      real dirwal(4)                 ! Wall directions for a given building orientation [Â°]
       
       real hsbout(nzcanm)		!sensible heat emitted outside the room [W]
       real hsbeff(nzcanm)
@@ -1845,8 +1845,8 @@
 	real ptw	! external wall boundary potential temperature [K]
 	real utot	! Horizontal velocity norm [m/s]
 	real uort       ! Orthogonal velocity component [m/s]  
-	real hcwal	! heat conduction coefficient of the wall [W/°C.m2]
-	real hcwin      ! heat conduction coefficient for the window [W/°C.m2] 
+	real hcwal	! heat conduction coefficient of the wall [W/Â°C.m2]
+	real hcwin      ! heat conduction coefficient for the window [W/Â°C.m2] 
 	real zz
 	real aa
 	real fm		!Parameter inside Louis formulation
@@ -2315,7 +2315,7 @@ c     &           (wcan(jcan)+wbui(ican)))/vl(iz)/dz(iz)
 	    vs=0.
             do izcan=1,nzcan
                
-	       dzz=max(min(zcan(izcan+1),z(iz+1))-max(zcan(izcan),z(iz)),0.)
+      dzz=max(min(zcan(izcan+1),z(iz+1))-max(zcan(izcan),z(iz)),0.)
  
 c	       fact=dzz*wbui(1)/((wcan(1)+wbui(2))*(wcan(2)+wbui(1)))
                 
@@ -2514,7 +2514,7 @@ c	       fact=dzz*wbui(2)/((wcan(1)+wbui(2))*(wcan(2)+wbui(1)))
       real sum_tot                  !variable needed for printing results
       real sum_bui                  !variable needed for printing results
       
-      real turb_hor(2,nzcanm+1)     !sensible flux due to horizontal surfaces [§]   
+      real turb_hor(2,nzcanm+1)     !sensible flux due to horizontal surfaces [Â§]   
       real tot_hor(2,nzcanm+1)      !total flux due to horizontal surfaces [W/m2]  
       real turb_ver(4,nzcanm)       !sensible flux due to vertical surfaces [W*m/kg]
       real tot_ver(4,nzcanm)        !total flux due to vertical surfaces [W*m/kg]

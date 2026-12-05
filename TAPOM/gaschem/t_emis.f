@@ -388,9 +388,11 @@ c ---------------------------------------------------------------------
 
       character*100 filename
       integer nfid,varid,celldimid,timeid,timedimid
-      integer start,count
+      integer start_arr(2),count_arr(2),time_s(1),time_c(1)
       
-      dimension start(2),count(2)
+      integer res
+      integer status
+      
       
       integer emitsp(nsm),iemsp
       real emisum(nsm,nzm,nym,nxm)
@@ -445,8 +447,11 @@ c       ------------------------------------------------------
             
             call cdf(nf_inq_dimid(nfid,'time',timedimid),where)
             call cdf(nf_inq_dimlen(nfid,timedimid,ntime),where)
-            call cdf(nf_get_vara_real(nfid,timeid,1,ntime,timetmp),
-     &           where)
+            time_s(1) = 1
+            time_s(1) = 1
+            time_c(1) = ntime
+            res = nf_get_vara_real(nfid,timeid,time_s,time_c,timetmp)
+            call cdf(res,where)
             
 
 c       Find the position in the CDF file corresponding to the time of
@@ -492,14 +497,14 @@ c       ------------------------------------------------------
                end do
             end if
             
-            call ivect2(1,it,start)
-            call ivect2(ncell,1,count)
+            call ivect2(1,it,start_arr)
+            call ivect2(ncell,1,count_arr)
             
             do is=1,ns
                if (nf_inq_varid(nfid,spname(is),varid).eq.NF_NOERR)
      &              then
                   call cdf(nf_get_vara_real
-     &                 (nfid,varid,start,count,tmp),where)
+     &                 (nfid,varid,start_arr,count_arr,tmp),where)
                   do icell=1,ncell
                      ix=xcoo(icell)
                      iy=ycoo(icell)
@@ -887,7 +892,7 @@ c ----------------------------------------------------------------------
 
       if(iyearcdf.ne.iyear.or.imonthcdf.ne.imonth.or.
      &    idaycdf.ne.iday) then
-         print*,'WARNING: the date of start of the simulation'
+         print*,'WARNING: the date of start_arr of the simulation'
          print*,'(',iday,'.',imonth,'.',iyear,') doesn''t'
          print*,'correspond to the one of the emission CDF file (',
      &         idaycdf, '.',imonthcdf,'.',iyearcdf,').'

@@ -62,7 +62,6 @@ subroutine error(yes,msg)
   character(len=*) msg
 
   ! local
-  integer, external :: lnblnk
 
   if (yes) then
      write(0,*) 'FATAL PROGRAM ERROR!'
@@ -85,7 +84,6 @@ subroutine checkfilename(outfile)
   character(len=256), intent(inout) :: outfile
   
   ! external
-  integer, external :: lnblnk
 
   ! local
   logical :: filexist  
@@ -157,4 +155,3 @@ function ilocdot(string)
   end do
   
 end function ilocdot
-

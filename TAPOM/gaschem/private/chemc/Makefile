@@ -1,9 +1,9 @@
-CFLAGS=-O -DWITHWAT
+CFLAGS=-O -DWITHWAT -std=gnu89 -fcommon
 
 OBJS=chemc_phorat.o mchemparse.o mchemsyntax.o mcheminp.o
 
 chemc : $(OBJS)
-	$(CC) $(OBJS) -lm -o chemc_test
+	$(CC) $(OBJS) -lm -o chemc
 
 chemc_phorat.o : chemc_phorat.c mchemparse.h
 

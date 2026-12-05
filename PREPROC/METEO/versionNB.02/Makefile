@@ -5,10 +5,10 @@ debug: $(PROGRAM).dbx
 
 opt: $(PROGRAM).opt
 
-$(PROGRAM).opt: FFLAGS = -O
+$(PROGRAM).opt: FFLAGS = -O2 -fdefault-real-8 -fallow-argument-mismatch
 $(PROGRAM).opt: OBJDIR = opt/
 
-$(PROGRAM).dbx: FFLAGS = -O0 -mp -fpstkchk -g -debug extended -ftrapuv -check bounds -check overflow -check power -check args -check pointer -check uninit -fpe0 -debug-parameters all -traceback
+$(PROGRAM).dbx: FFLAGS = -O2 -fdefault-real-8 -fallow-argument-mismatch0 -mp -fpstkchk -g -debug extended -ftrapuv -check bounds -check overflow -check power -check args -check pointer -check uninit -fpe0 -debug-parameters all -traceback
 $(PROGRAM).dbx: OBJDIR = dbx/
 
 VPATH = code
@@ -34,7 +34,7 @@ DEPFILE = make.depend
 
 #----------
 # FC   : FORTRAN compiler 
- FC=ifort
+ FC=gfortran
 
 
 # LIBS  : libraries required
@@ -43,7 +43,7 @@ DEPFILE = make.depend
 # LIBS = -L/usr/local/netcdf/netcdf-3.6.1.ifort/lib -lnetcdf # lpaspc84
 # LIBS = -L/opt/netcdf-3.6.2-ifort/lib -lnetcdf # sarthe
 #  LIBS = -L/usr/local/netcdf-3.6.1.ifort/lib -lnetcdf  # lpaspc83
-LIBS = -L/opt/netcdf-4.0-ifort/lib -lnetcdf # Portable Alain
+LIBS = -lnetcdf -lnetcdff # Portable Alain
 
 
 # INCLUDE : search path for includes
@@ -52,7 +52,7 @@ LIBS = -L/opt/netcdf-4.0-ifort/lib -lnetcdf # Portable Alain
 # INCLUDE = -I/usr/local/netcdf/netcdf-3.6.1.ifort/include # lpaspc84
 # INCLUDE = -I/opt/netcdf-3.6.2-ifort/include # sarthe
 #  INCLUDE = -I/usr/local/netcdf-3.6.1.ifort/include  # lpaspc83
-INCLUDE = -I/opt/netcdf-4.0-ifort/include # Portable Alain
+INCLUDE = -I/usr/include # Portable Alain
 
 #----------
 

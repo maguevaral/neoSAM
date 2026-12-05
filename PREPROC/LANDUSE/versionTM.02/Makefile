@@ -1,71 +1,67 @@
 PROGRAM = preland
 
-
 opt: $(PROGRAM).opt
 
 debug: $(PROGRAM).dbx
 
-
-$(PROGRAM).opt: FFLAGS = -O
-$(PROGRAM).opt: OBJDIR = opt/
-
-$(PROGRAM).dbx: FFLAGS = -O0 -mp -fpstkchk -g -debug extended -ftrapuv -check bounds -check overflow -check power -check args -check pointer -check uninit -fpe0 -debug-parameters all -traceback
-$(PROGRAM).dbx: OBJDIR = dbx/
-
+# Global settings
+FC = gfortran
 VPATH = code
+INCLUDE = -I/usr/include
+LIBS = -lnetcdf -lnetcdff
 
-FOBJS = ?m_constants.o\
-	?m_cdf.o\
-	?m_poly.o \
-	?utilities.o\
-	?m_glc2000.o \
-        ?MAIN.o \
-        ?GENEPAR.o \
-        ?MESH.o \
-	?transfer.o \
-	?date.o \
-        ?PREINP.o \
-	?preinpGLC2000.o \
-	?PRINTINP.o \
-	?INTERP.o \
-	?PRINTRES.o \
+# Object files (without directory)
+FOBJS = m_constants.o \
+        m_cdf.o \
+        m_poly.o \
+        utilities.o \
+        m_glc2000.o \
+        MAIN.o \
+        GENEPAR.o \
+        MESH.o \
+        transfer.o \
+        date.o \
+        PREINP.o \
+        preinpGLC2000.o \
+        PRINTINP.o \
+        INTERP.o \
+        PRINTRES.o
 
-DEPFILE = make.depend
+# Optimized build
+OPT_FFLAGS = -O2 -fdefault-real-8 -fallow-argument-mismatch
+OPT_OBJDIR = opt/
+OPT_OBJS = $(addprefix $(OPT_OBJDIR),$(FOBJS))
 
-#----------
-# FC   : FORTRAN compiler 
- FC=ifort
+$(PROGRAM).opt: $(OPT_OBJS)
+	$(FC) $(OPT_FFLAGS) $(OPT_OBJS) $(INCLUDE) $(LIBS) -o $@
 
+# Debug build
+DBX_FFLAGS = -g -O0 -fdefault-real-8 -Wall -fcheck=all
+DBX_OBJDIR = dbx/
+DBX_OBJS = $(addprefix $(DBX_OBJDIR),$(FOBJS))
 
-# LIBS  : libraries required
-# LIBS = -L/usr/local/netcdf/netcdf-3.6.1/lib -lnetcdf       # lpaspc84
-# LIBS = -L/usr/local/lib/ -lnetcdf                          # lpaspc5
-# LIBS = -L/usr/local/netcdf/netcdf-3.6.1.ifort/lib -lnetcdf # lpaspc84
-# LIBS = -L/usr/local/netcdf-3.6.1.ifort/lib -lnetcdf        # lpaspc83
-# LIBS = -L/usr/local/lib -lnetcdf                           # lpaspc76
-LIBS = -L/opt/netcdf-4.0-ifort/lib -lnetcdf # Portable Alain
+$(PROGRAM).dbx: $(DBX_OBJS)
+	$(FC) $(DBX_FFLAGS) $(DBX_OBJS) $(INCLUDE) $(LIBS) -o $@
 
-# INCLUDE : search path for includes
-# INCLUDE = -I/usr/local/netcdf/netcdf-3.6.1/include  # lpaspc84
-# INCLUDE = -I/usr/local/include                      # lpaspc5
-# INCLUDE = -I/usr/local/netcdf-3.6.1.ifort/include   # lpaspc83
-# INCLUDE = -I/usr/local/netcdf-3.6.1.ifort/include   # lpaspc83
-# INCLUDE = -I/usr/local/include                      # lpaspc76
-INCLUDE = -I/opt/netcdf-4.0-ifort/include # Portable Alain
-#----------
+# Compile rules
+$(OPT_OBJDIR)%.o: %.f
+	@mkdir -p $(OPT_OBJDIR)
+	$(FC) $(OPT_FFLAGS) $(INCLUDE) -c $< -o $@
 
-$(PROGRAM).opt $(PROGRAM).dbx : $(PROGRAM).% : $(subst ?,%/,$(FOBJS))
-				$(FC) $(FFLAGS) $(subst ?,$(OBJDIR),$(FOBJS)) $(INCLUDE) $(LIBS) -o $@
+$(OPT_OBJDIR)%.o: %.f90
+	@mkdir -p $(OPT_OBJDIR)
+	$(FC) $(OPT_FFLAGS) $(INCLUDE) -c $< -o $@
 
-dbx/%.o opt/%.o: 	%.f
-			$(FC) $(FFLAGS) $(INCLUDE) -c $^ -o $@
+$(DBX_OBJDIR)%.o: %.f
+	@mkdir -p $(DBX_OBJDIR)
+	$(FC) $(DBX_FFLAGS) $(INCLUDE) -c $< -o $@
 
-dbx/%.o opt/%.o: 	%.f90
-			$(FC) $(FFLAGS) $(INCLUDE) -c $^ -o $@
+$(DBX_OBJDIR)%.o: %.f90
+	@mkdir -p $(DBX_OBJDIR)
+	$(FC) $(DBX_FFLAGS) $(INCLUDE) -c $< -o $@
 
-#  include $(DEPFILE)
+clean_opt:
+	rm -rf $(OPT_OBJDIR) $(PROGRAM).opt core
 
-clean_opt:		
-	rm -f core $(PROGRAM).opt $(subst ?,$(OBJDIR),$(FOBJS))
-clean_dbx:      
-	rm -f core $(PROGRAM).dbx $(subst ?,$(OBJDIR),$(FOBJS))
+clean_dbx:
+	rm -rf $(DBX_OBJDIR) $(PROGRAM).dbx core

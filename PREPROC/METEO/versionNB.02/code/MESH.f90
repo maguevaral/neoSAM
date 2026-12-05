@@ -1699,6 +1699,7 @@
 !   Read the original topography
 ! ----------------------------------------------------------------------
 
+      use constants
       use cdf
       implicit none
       include 'dim.h'
@@ -1718,7 +1719,7 @@
 !------
 	integer nxr,nyr                               ! number of point in the topography file
 	integer ix,iy
-	real topor(nym,nxm)
+	real(kind=ireals) :: topor(nym,nxm)
 
 !--------------------------------------------------------
 
@@ -1771,7 +1772,7 @@
 
 !     get topography
 
-      call cdfvarget('topo',topor(1:ny,1:nx))
+      call cdfvarget('topo',topor)
       
        	
 !     close NetCDF session

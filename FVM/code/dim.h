@@ -3,7 +3,7 @@
 
        integer nxm,nym,nzm            ! maximum number of grid points
 
-        parameter (nxm=40,nym=40,nzm=30)
+        parameter (nxm=30,nym=30,nzm=30)
         
        integer nmax                   ! maximum number of grid points
 

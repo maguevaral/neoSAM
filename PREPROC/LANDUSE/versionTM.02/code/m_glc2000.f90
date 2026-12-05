@@ -120,8 +120,7 @@ contains
     integer, intent(out) :: luse(ny,nx)
 
     ! external
-    integer, external :: lnblnk
-
+    ! integer, external :: lnblnk
     ! local
     character*1 :: lrec(glc_ncol)
     integer (kind=iintegers) :: i,j,ierr
@@ -142,10 +141,10 @@ contains
          'glcget: Queried dimensions do not agree with requested.')
 
     ! check if file available
-    fname=glc_dir(1:lnblnk(glc_dir))//'/'//glc_fname(1:lnblnk(glc_fname))
+    fname=glc_dir(1:len_trim(glc_dir))//'/'//glc_fname(1:len_trim(glc_fname))
     inquire(file=fname,exist=fex)
     call glcerror(.not.fex, &
-         'glcget: '//fname(1:lnblnk(fname)) &
+         'glcget: '//fname(1:len_trim(fname)) &
          //' does not exist or cannot be accessed')
 
     ! init output variable to -999
@@ -158,7 +157,7 @@ contains
     open(unit=iunit,file=fname,status='old',form='binary', &
          convert='big_endian',iostat=ierr)
     call glcerror(ierr.ne.0, &
-         'glcget: '//fname(1:lnblnk(fname))//' cannot be opened.')
+         'glcget: '//fname(1:len_trim(fname))//' cannot be opened.')
     
     ! read data line by line
     do j=1,glc_nrow
@@ -166,7 +165,7 @@ contains
        ! read a column
        read(unit=iunit,iostat=ierr) lrec
        call glcerror(ierr.ne.0, &
-            'glcget: problem reading data column from '//fname(1:lnblnk(fname)))
+            'glcget: problem reading data column from '//fname(1:len_trim(fname)))
        
        if (j.lt.glc_qjs) cycle
        if (j.gt.glc_qje) exit
@@ -284,8 +283,7 @@ contains
     character(len=*) msg
     
     ! local
-    integer, external :: lnblnk
-    
+    ! integer, external :: lnblnk    
     if (yes) then
        write(0,*) 'GLC2000 MODULE FATAL ERROR!'
        write(0,*) 'Message: ',msg

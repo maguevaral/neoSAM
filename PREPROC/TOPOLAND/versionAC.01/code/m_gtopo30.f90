@@ -247,7 +247,7 @@ contains
     real (kind=ireals), intent(out) :: topo(nyinpm,nxinpm)
 
     ! external
-    integer, external :: lnblnk
+!    integer, external :: lnblnk
     
     ! local
     logical :: fex
@@ -274,10 +274,10 @@ contains
     ! check if files available
     do nt=1,gt_nt
        it=gt_qtile(nt)
-       fname=gt_dir(1:lnblnk(gt_dir))//'/'//gt_name(it)//'.DEM'
+       fname=gt_dir(1:len_trim(gt_dir))//'/'//gt_name(it)//'.DEM'
        inquire(file=fname,exist=fex)
        call gtopo30error(.not.fex, &
-            'gtopo30get: '//fname(1:lnblnk(fname)) &
+            'gtopo30get: '//fname(1:len_trim(fname)) &
             //' does not exist or cannot be accessed')
     end do
 
@@ -292,9 +292,9 @@ contains
        
        ! setup & tell user
        it=gt_qtile(nt)
-       fname=gt_dir(1:lnblnk(gt_dir))//'/'//gt_name(it)//'.DEM'
+       fname=gt_dir(1:len_trim(gt_dir))//'/'//gt_name(it)//'.DEM'
        if (gt_verbose) &
-            write(stdout,*) '     gtopo30: reading '//fname(1:lnblnk(fname))
+            write(stdout,*) '     gtopo30: reading '//fname(1:len_trim(fname))
        
        ! set unit number
        iunit=444
@@ -302,7 +302,7 @@ contains
        ! open file
        open(unit=iunit,file=fname,status='old',form='binary',convert='big_endian',iostat=ierr)
        call gtopo30error(ierr.ne.0, &
-            'gtopo30get: '//fname(1:lnblnk(fname))// &
+            'gtopo30get: '//fname(1:len_trim(fname))// &
             ' cannot be opened.')
 
        ! get temporary space
@@ -312,7 +312,7 @@ contains
        read(unit=iunit,iostat=ierr) itopo
        call gtopo30error(ierr.ne.0, &
             'gtopo30get: Problem reading data from '// &
-            fname(1:lnblnk(fname)))
+            fname(1:len_trim(fname)))
 
        ! compute destination indices for patch and check
        js=jj+1
@@ -473,7 +473,7 @@ contains
     character(len=*) msg
     
     ! local
-    integer, external :: lnblnk
+!    integer, external :: lnblnk
     
     if (yes) then
        write(0,*) 'GTOPO30 MODULE FATAL ERROR!'

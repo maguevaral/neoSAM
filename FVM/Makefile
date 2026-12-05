@@ -4,10 +4,10 @@ opt: $(PROGRAM).opt
 
 debug: $(PROGRAM).dbx
 
-$(PROGRAM).opt: FFLAGS = -O -r8
+$(PROGRAM).opt: FFLAGS = -O2 -fdefault-real-8
 $(PROGRAM).opt: OBJDIR = opt/
 
-$(PROGRAM).dbx: FFLAGS = -O0 -mp -fpstkchk -g -debug extended -ftrapuv -check bounds -check overflow -check power -check args -check pointer -check uninit -fpe0 -debug-parameters all -traceback -r8
+$(PROGRAM).dbx: FFLAGS = -g -O0 -fdefault-real-8 -Wall -fcheck=all
 $(PROGRAM).dbx: OBJDIR = dbx/
 
 VPATH = code
@@ -67,15 +67,15 @@ DEPFILE = make.depend
 
 #----------
 # FC   : FORTRAN compiler 
-  FC=ifort
+  FC=gfortran
 
 
 
 # LIBS = -L$(NETCDF)/lib -lnetcdf # Maine
-LIBS = -L/opt/netcdf-4.1.3-ifort/lib -lnetcdf -lnetcdff # Portable P_CLAPPIER2
+LIBS = -lnetcdf -lnetcdff # Portable P_CLAPPIER2
 
 # INCLUDE = -I$(NETCDF)/include # Maine
-INCLUDE = -I/opt/netcdf-4.1.3-ifort/include # Portable P_CLAPPIER2
+INCLUDE = -I/usr/include # Portable P_CLAPPIER2
 
 #----------
 

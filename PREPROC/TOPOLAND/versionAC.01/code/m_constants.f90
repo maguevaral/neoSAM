@@ -12,8 +12,8 @@ module constants
   implicit none
 
   ! numerical precision constants
-  integer, parameter :: ireals=4	
-  integer, parameter :: iintegers=2
+  integer, parameter :: ireals=8	
+  integer, parameter :: iintegers=4
   real (kind=ireals) :: epsilon=1.0d-12
 
   ! fortran constants

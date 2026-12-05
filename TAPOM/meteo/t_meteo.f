@@ -872,15 +872,16 @@ C input:
 C output:
 
 C netCDF:
-      integer ncid,tdimid,timeid,Xdimid,Ydimid,Zdimid,Xid,Yid,Zid
+      integer ncid,tdimid(1),timeid,Xdimid(1),Ydimid(1),Zdimid(1),Xid,Yid,Zid
+      integer Yid, Zid
       integer xyztdimids(4),xytdimids(3),xyzdimids(3),xydimids(2)
       integer uid,vid,ptid,rhid,ahid,prid,mlid,pttopid,ptgrdid,cdzid
       integer pt0id,dptdzid,zslid,cellid,usid,alid,wsid
-      integer start4(4),count4(4),start3(3),count3(3),indx2(2)
+      integer indx1(1),start4(4),count4(4),start3(3),count3(3),indx2(2)
 
 C local:
       integer ix,iy,iz,ntime,ipos,tol/0.5/
-      real x,dx(nxm),y,dy(nym),z,tstart,cdftime
+      real x,dx(nxm),yy,dy(nym),z,tstart,cdftime
       logical first
       save first,tstart
       character*40 tunits
@@ -889,7 +890,7 @@ C local:
 
       save metout
       data first /.true./
-      data z /0./, x /0./, y /0./
+      data z /0./, x /0./, yy /0./
 
       
       if (first) then
@@ -916,10 +917,10 @@ C local:
        call cdf(nf_def_var(ncid,'Z',NF_REAL,1,Zdimid,Zid),where)
        call cdf(nf_put_att_text(ncid,Zid,'units',1,'m'),where)
 
-       call ivect4(Xdimid,Ydimid,Zdimid,tdimid,xyztdimids)
-       call ivect3(Xdimid,Ydimid,tdimid,xytdimids)
-       call ivect3(Xdimid,Ydimid,Zdimid,xyzdimids)
-       call ivect2(Xdimid,Ydimid,xydimids)
+       call ivect4(Xdimid(1),Ydimid(1),Zdimid(1),tdimid(1),xyztdimids)
+       call ivect3(Xdimid(1),Ydimid(1),tdimid(1),xytdimids)
+       call ivect3(Xdimid(1),Ydimid(1),Zdimid(1),xyzdimids)
+       call ivect2(Xdimid(1),Ydimid(1),xydimids)
           
        call cdf(nf_def_var(ncid,'u',NF_REAL,4,xyztdimids,uid),where)
        call cdf(nf_put_att_text(ncid,uid,'units',5,'m*s¯¹'),where)
@@ -968,16 +969,19 @@ C local:
 C -- Pour les cas simples!!
        do iz=1,nz
         z = z + dzc(iz,1,1)
-        call cdf(nf_put_var1_real(ncid,Zid,iz,z),where)
+               indx1(1) = iz
+        call cdf(nf_put_var1_real(ncid,Zid,indx1,z),where)
        enddo
        call rexy(lpar,dx,dy)
        do ix=1,nx
         x = x + dx(ix)
-        call cdf(nf_put_var1_real(ncid,Xid,ix,x),where)
+               indx1(1) = ix
+        call cdf(nf_put_var1_real(ncid,Xid,indx1,x),where)
        enddo
        do iy=1,ny
-        y = y + dy(iy)
-        call cdf(nf_put_var1_real(ncid,Yid,iy,y),where)
+        yy = yy + dy(iy)
+               indx1(1) = iy
+        call cdf(nf_put_var1_real(ncid,Yid,indx1,yy),where)
        enddo
 
        call cdf(nf_inq_varid(ncid,'celltype',cellid),where)
@@ -1024,7 +1028,8 @@ C -- Pour les cas simples!!
 
 C -- Time:
       cdftime = int(time + tol - tstart)
-      call cdf(nf_put_var1_real(ncid,timeid,ntime+1,cdftime),where)
+               indx1(1) = ntime+1
+      call cdf(nf_put_var1_real(ncid,timeid,indx1,cdftime),where)
 
       call ivect4(1,1,1,ntime+1,start4)
       call ivect4(nx,ny,nz,1,count4)
@@ -1077,9 +1082,12 @@ C -- Time:
       call cdf(nf_put_vara_real(ncid,alid,start3,count3,altmp),where)
       call cdf(nf_put_vara_real(ncid,wsid,start3,count3,wstmp),where)
 
-      call cdf(nf_put_var1_real(ncid,pt0id,ntime+1,pt0),where)
-      call cdf(nf_put_var1_real(ncid,dptdzid,ntime+1,dptdz),where)
-      call cdf(nf_put_var1_real(ncid,zslid,ntime+1,zsl),where)
+               indx1(1) = ntime+1
+      call cdf(nf_put_var1_real(ncid,pt0id,indx1,pt0),where)
+               indx1(1) = ntime+1
+      call cdf(nf_put_var1_real(ncid,dptdzid,indx1,dptdz),where)
+               indx1(1) = ntime+1
+      call cdf(nf_put_var1_real(ncid,zslid,indx1,zsl),where)
 
       
       call cdf(nf_close(ncid),where)

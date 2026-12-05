@@ -62,8 +62,7 @@ subroutine error(yes,msg)
   character(len=*) msg
 
   ! local
-  integer, external :: lnblnk
-
+  ! integer, external :: lnblnk
   if (yes) then
      write(0,*) 'FATAL PROGRAM ERROR!'
      write(0,*) msg
@@ -85,8 +84,7 @@ subroutine checkfilename(outfile)
   character(len=256), intent(inout) :: outfile
   
   ! external
-  integer, external :: lnblnk
-
+  ! integer, external :: lnblnk
   ! local
   logical :: filexist  
   character(len=256) :: newoutfile

@@ -1807,13 +1807,13 @@ c     1	(cdpb(j),j=1,nsect+1)
 
 c-----------------------------------------------------------------------
 
-      subroutine dumpall(iocell,label,temp,rh,gas,ngas,
-     1	aero,naspec,nsect,dpb)
+      subroutine dumpall(iocell,label,temp,rh,dump_gas,ngas,
+     1	dump_aero,naspec,nsect,dpb)
 
 c     write gas and aero concentrations to binary aerosol 
 c     box-model file
 
-      dimension gas(ngas),aero(naspec,nsect),dpb(nsect+1)
+      dimension dump_gas(ngas),dump_aero(naspec,nsect),dpb(nsect+1)
       character*80 label
       double precision rh,temp
 

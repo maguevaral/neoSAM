@@ -14,7 +14,7 @@ extern const double kBoltz;
 
 typedef char Token[TOKENLEN];
 
-typedef enum {THERMAL, THERMAL2, TROE, TROEQUIL, SPECIAL, PHOTODISS}  KinType;
+typedef enum {THERMAL, THERMAL2, TROE, TROEQUIL, PHORAT, SPECIAL, PHOTODISS}  KinType;
 
 typedef struct  {
   int subs;
